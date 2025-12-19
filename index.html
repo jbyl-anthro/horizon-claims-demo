@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claims Intelligence Platform - Horizon Mutual Insurance</title>
+    <style>
+        :root {
+            --brand-blue: #1a5f7a;
+            --brand-blue-dark: #134b61;
+            --brand-blue-light: #e8f4f8;
+            --accent-teal: #00a3ad;
+            --accent-green: #008a00;
+            --accent-orange: #f26522;
+            --accent-red: #c41230;
+            --text-primary: #1a1a1a;
+            --text-secondary: #5c5c5c;
+            --text-muted: #8c8c8c;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f6f8;
+            --bg-tertiary: #e8eaed;
+            --border-color: #d1d5db;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-size: 14px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--brand-blue);
+            color: white;
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-left: 12px;
+            padding-left: 12px;
+            border-left: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.1);
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+
+        .speed-control label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .speed-control select {
+            background: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--brand-blue);
+        }
+
+        .btn-primary:hover {
+            background: var(--bg-secondary);
+        }
+
+        .btn-secondary {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        .btn-action {
+            background: var(--accent-teal);
+            color: white;
+        }
+
+        .btn-action:hover {
+            background: #008a94;
+        }
+
+        .btn-action:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: grid;
+            grid-template-columns: 280px 1fr 380px;
+            height: calc(100vh - 56px);
+            overflow: hidden;
+        }
+
+        /* Left Panel - Timeline & Documents */
+        .left-panel {
+            background: var(--bg-primary);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .claim-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        .claim-number {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .claim-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .claim-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-fnol { background: #fef3c7; color: #92400e; }
+        .status-investigation { background: #dbeafe; color: #1e40af; }
+        .status-evaluation { background: #e0e7ff; color: #3730a3; }
+        .status-review { background: #d1fae5; color: #065f46; }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* Timeline */
+        .timeline-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 12px;
+            padding-bottom: 16px;
+            position: relative;
+        }
+
+        .timeline-item:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item.active::before {
+            background: var(--brand-blue);
+        }
+
+        .timeline-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .timeline-item.completed .timeline-icon {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .timeline-item.active .timeline-icon {
+            background: var(--brand-blue);
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .timeline-item.pending .timeline-icon {
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0, 51, 160, 0.4); }
+            50% { box-shadow: 0 0 0 8px rgba(0, 51, 160, 0); }
+        }
+
+        .timeline-content {
+            flex: 1;
+        }
+
+        .timeline-title {
+            font-weight: 600;
+            font-size: 13px;
+            margin-bottom: 2px;
+        }
+
+        .timeline-time {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* Documents Section */
+        .documents-section {
+            border-top: 1px solid var(--border-color);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .document-list {
+            padding: 8px;
+        }
+
+        .document-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .document-item:hover {
+            background: var(--bg-secondary);
+        }
+
+        .document-item.pending {
+            opacity: 0.5;
+        }
+
+        .doc-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            background: var(--bg-tertiary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .doc-icon.photo { background: #dbeafe; color: #2563eb; }
+        .doc-icon.pdf { background: #fee2e2; color: #dc2626; }
+        .doc-icon.estimate { background: #d1fae5; color: #059669; }
+        .doc-icon.log { background: #fef3c7; color: #d97706; }
+
+        .doc-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .doc-name {
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .doc-meta {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .doc-status {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+
+        .doc-status.received { background: #d1fae5; color: #065f46; }
+        .doc-status.pending { background: #fef3c7; color: #92400e; }
+        .doc-status.processing { background: #dbeafe; color: #1e40af; }
+
+        /* Center Panel - Processing View */
+        .center-panel {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .processing-header {
+            padding: 16px 24px;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .phase-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .phase-badge {
+            padding: 4px 12px;
+            background: var(--brand-blue-light);
+            color: var(--brand-blue);
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .phase-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .processing-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            background: var(--bg-secondary);
+        }
+
+        /* Agent Cards */
+        .agent-card {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 16px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .agent-header {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--bg-secondary);
+        }
+
+        .agent-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .agent-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .agent-icon.fnol { background: #dbeafe; color: #2563eb; }
+        .agent-icon.document { background: #fce7f3; color: #db2777; }
+        .agent-icon.coverage { background: #d1fae5; color: #059669; }
+        .agent-icon.damage { background: #fef3c7; color: #d97706; }
+        .agent-icon.reserve { background: #e0e7ff; color: #4f46e5; }
+        .agent-icon.orchestrator { background: #f3e8ff; color: #9333ea; }
+
+        .agent-name {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .agent-id {
+            font-size: 11px;
+            color: var(--text-muted);
+            font-family: 'SF Mono', Monaco, monospace;
+        }
+
+        .agent-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.active {
+            background: var(--accent-green);
+            animation: blink 1s infinite;
+        }
+
+        .status-indicator.complete { background: var(--accent-green); }
+        .status-indicator.pending { background: var(--text-muted); }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .agent-body {
+            padding: 16px;
+        }
+
+        /* Processing Items */
+        .processing-item {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--bg-tertiary);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+
+        .processing-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .processing-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .item-icon.extract { background: #dbeafe; color: #2563eb; }
+        .item-icon.analyze { background: #fef3c7; color: #d97706; }
+        .item-icon.flag { background: #fee2e2; color: #dc2626; }
+        .item-icon.validate { background: #d1fae5; color: #059669; }
+        .item-icon.recommend { background: #e0e7ff; color: #4f46e5; }
+        .item-icon.route { background: #f3e8ff; color: #9333ea; }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-title {
+            font-weight: 500;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .item-detail {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .item-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .confidence-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .confidence-high { background: #d1fae5; color: #065f46; }
+        .confidence-moderate { background: #fef3c7; color: #92400e; }
+        .confidence-low { background: #fee2e2; color: #991b1b; }
+
+        .source-ref {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-family: 'SF Mono', Monaco, monospace;
+        }
+
+        /* Flag Items */
+        .flag-item {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 8px 0;
+        }
+
+        .flag-item.attention {
+            background: #fef2f2;
+            border-color: #fca5a5;
+        }
+
+        .flag-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .flag-icon {
+            font-size: 14px;
+        }
+
+        .flag-title {
+            font-weight: 600;
+            font-size: 12px;
+            color: #92400e;
+        }
+
+        .flag-item.attention .flag-title {
+            color: #991b1b;
+        }
+
+        .flag-detail {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* Coverage Matrix */
+        .coverage-matrix {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .coverage-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .coverage-row:last-child {
+            border-bottom: none;
+        }
+
+        .coverage-row.header {
+            background: var(--bg-secondary);
+            font-weight: 600;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .coverage-cell {
+            padding: 10px 12px;
+            font-size: 12px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .coverage-cell:last-child {
+            border-right: none;
+        }
+
+        .coverage-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .coverage-status.covered { color: var(--accent-green); }
+        .coverage-status.review { color: var(--accent-orange); }
+        .coverage-status.excluded { color: var(--accent-red); }
+
+        /* Reserve Display */
+        .reserve-summary {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .reserve-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .reserve-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .reserve-warning {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: #fef3c7;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #92400e;
+        }
+
+        .reserve-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .reserve-row:last-child {
+            border-bottom: none;
+        }
+
+        .reserve-row.total {
+            font-weight: 600;
+            padding-top: 12px;
+            margin-top: 4px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .reserve-label {
+            font-size: 13px;
+        }
+
+        .reserve-value {
+            font-size: 13px;
+            font-family: 'SF Mono', Monaco, monospace;
+        }
+
+        .reserve-confidence {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-left: 8px;
+        }
+
+        /* Adjuster Decision Points */
+        .decision-point {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 2px solid var(--brand-blue);
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .decision-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .decision-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--brand-blue);
+            color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .decision-title {
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--brand-blue);
+        }
+
+        .decision-content {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .decision-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-decision {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        /* Right Panel - Audit Trail */
+        .right-panel {
+            background: var(--bg-primary);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .audit-header {
+            padding: 12px 16px;
+            background: #1e293b;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .audit-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .audit-badge {
+            padding: 2px 6px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 3px;
+            font-size: 10px;
+        }
+
+        .hash-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            opacity: 0.8;
+        }
+
+        .hash-icon {
+            width: 14px;
+            height: 14px;
+            background: var(--accent-green);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+        }
+
+        .audit-filters {
+            padding: 12px 16px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-chip {
+            padding: 4px 10px;
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-chip:hover, .filter-chip.active {
+            background: var(--brand-blue);
+            color: white;
+            border-color: var(--brand-blue);
+        }
+
+        .audit-content {
+            flex: 1;
+            overflow-y: auto;
+            font-family: 'SF Mono', Monaco, Consolas, monospace;
+            font-size: 11px;
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .audit-entry {
+            padding: 12px 16px;
+            border-bottom: 1px solid #1e293b;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .audit-entry:hover {
+            background: #1e293b;
+        }
+
+        .audit-entry.expanded {
+            background: #1e293b;
+        }
+
+        .audit-timestamp {
+            color: #64748b;
+            font-size: 10px;
+            margin-bottom: 4px;
+        }
+
+        .audit-agent {
+            color: #38bdf8;
+        }
+
+        .audit-action {
+            color: #a78bfa;
+        }
+
+        .audit-summary {
+            color: #e2e8f0;
+            margin: 4px 0;
+        }
+
+        .audit-confidence {
+            display: inline-block;
+            padding: 1px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            margin-left: 4px;
+        }
+
+        .audit-confidence.high { background: #166534; color: #bbf7d0; }
+        .audit-confidence.moderate { background: #854d0e; color: #fef08a; }
+        .audit-confidence.low { background: #991b1b; color: #fecaca; }
+
+        .audit-details {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #334155;
+        }
+
+        .audit-entry.expanded .audit-details {
+            display: block;
+        }
+
+        .audit-detail-row {
+            display: flex;
+            margin-bottom: 6px;
+        }
+
+        .audit-detail-label {
+            color: #64748b;
+            width: 80px;
+            flex-shrink: 0;
+        }
+
+        .audit-detail-value {
+            color: #cbd5e1;
+            word-break: break-word;
+        }
+
+        .audit-footer {
+            padding: 12px 16px;
+            background: #1e293b;
+            border-top: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .audit-count {
+            font-size: 11px;
+            color: #94a3b8;
+        }
+
+        .audit-export {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-export {
+            padding: 4px 10px;
+            background: #334155;
+            color: #e2e8f0;
+            border: none;
+            border-radius: 4px;
+            font-size: 10px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-export:hover {
+            background: #475569;
+        }
+
+        /* Handoff Package */
+        .handoff-package {
+            background: white;
+            border-radius: 8px;
+            border: 2px solid var(--brand-blue);
+            overflow: hidden;
+        }
+
+        .handoff-header {
+            background: var(--brand-blue);
+            color: white;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .handoff-title {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .handoff-body {
+            padding: 16px;
+        }
+
+        .handoff-section {
+            margin-bottom: 16px;
+        }
+
+        .handoff-section-title {
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .next-actions {
+            list-style: none;
+        }
+
+        .next-actions li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 12px;
+        }
+
+        .action-number {
+            width: 20px;
+            height: 20px;
+            background: var(--brand-blue-light);
+            color: var(--brand-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: var(--bg-tertiary);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--brand-blue);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* Document Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 60vh;
+        }
+
+        /* Photo Grid */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .photo-thumb {
+            aspect-ratio: 4/3;
+            background: var(--bg-tertiary);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--text-muted);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-thumb:hover {
+            opacity: 0.8;
+        }
+
+        .photo-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 4px 8px;
+            font-size: 10px;
+        }
+
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .typing {
+            display: inline-block;
+        }
+
+        .typing::after {
+            content: '|';
+            animation: blink 0.7s infinite;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1400px) {
+            .main-container {
+                grid-template-columns: 250px 1fr 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                HORIZON MUTUAL
+                <span class="logo-sub">Claims Intelligence Platform</span>
+            </div>
+        </div>
+        <div class="header-controls">
+            <div class="speed-control">
+                <label>Demo Speed:</label>
+                <select id="speedControl">
+                    <option value="normal">Normal</option>
+                    <option value="fast">Fast</option>
+                    <option value="step">Step-by-Step</option>
+                </select>
+            </div>
+            <button class="btn btn-secondary" onclick="resetDemo()">Reset Demo</button>
+            <button class="btn btn-primary" id="startBtn" onclick="startDemo()">Start Processing</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Left Panel -->
+        <aside class="left-panel">
+            <div class="claim-header">
+                <div class="claim-number">Claim #CLM-2024-1118-00892</div>
+                <div class="claim-title">Midwest Precision Mfg - Water Damage</div>
+                <div class="claim-status status-fnol" id="claimStatus">
+                    <span class="status-dot"></span>
+                    FNOL Received
+                </div>
+            </div>
+
+            <div class="panel-header">
+                Processing Timeline
+            </div>
+            <div class="timeline-container" id="timeline">
+                <div class="timeline-item pending" data-phase="fnol">
+                    <div class="timeline-icon">1</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">FNOL Intake</div>
+                        <div class="timeline-time" id="fnol-time">Pending</div>
+                    </div>
+                </div>
+                <div class="timeline-item pending" data-phase="documents">
+                    <div class="timeline-icon">2</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Document Processing</div>
+                        <div class="timeline-time" id="documents-time">Pending</div>
+                    </div>
+                </div>
+                <div class="timeline-item pending" data-phase="coverage">
+                    <div class="timeline-icon">3</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Coverage Analysis</div>
+                        <div class="timeline-time" id="coverage-time">Pending</div>
+                    </div>
+                </div>
+                <div class="timeline-item pending" data-phase="damage">
+                    <div class="timeline-icon">4</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Damage Evaluation</div>
+                        <div class="timeline-time" id="damage-time">Pending</div>
+                    </div>
+                </div>
+                <div class="timeline-item pending" data-phase="reserve">
+                    <div class="timeline-icon">5</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Reserve Analysis</div>
+                        <div class="timeline-time" id="reserve-time">Pending</div>
+                    </div>
+                </div>
+                <div class="timeline-item pending" data-phase="handoff">
+                    <div class="timeline-icon">6</div>
+                    <div class="timeline-content">
+                        <div class="timeline-title">Adjuster Handoff</div>
+                        <div class="timeline-time" id="handoff-time">Pending</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="documents-section">
+                <div class="panel-header">
+                    Documents
+                    <span id="docCount">0/8</span>
+                </div>
+                <div class="document-list" id="documentList">
+                    <div class="document-item pending" data-doc="photos">
+                        <div class="doc-icon photo">📷</div>
+                        <div class="doc-info">
+                            <div class="doc-name">Damage Photos (15)</div>
+                            <div class="doc-meta">From insured</div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
+                    <div class="document-item pending" data-doc="estimate">
+                        <div class="doc-icon estimate">📋</div>
+                        <div class="doc-info">
+                            <div class="doc-name">ServiceMaster Estimate</div>
+                            <div class="doc-meta">Mitigation scope</div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
+                    <div class="document-item pending" data-doc="inventory">
+                        <div class="doc-icon pdf">📄</div>
+                        <div class="doc-info">
+                            <div class="doc-name">Inventory List</div>
+                            <div class="doc-meta">Affected area</div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
+                    <div class="document-item pending" data-doc="equipment">
+                        <div class="doc-icon pdf">📄</div>
+                        <div class="doc-info">
+                            <div class="doc-name">CNC Equipment Records</div>
+                            <div class="doc-meta">Specs & purchase</div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
+                    <div class="document-item pending" data-doc="inspection">
+                        <div class="doc-icon pdf">📄</div>
+                        <div class="doc-info">
+                            <div class="doc-name">Prior Inspection Report</div>
+                            <div class="doc-meta">Policy inception</div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
+                    <div class="document-item pending" data-doc="alarm">
+                        <div class="doc-icon log">📊</div>
+                        <div class="doc-info">
+                            <div class="doc-name">Alarm Monitoring Logs</div>
+                            <div class="doc-meta">ADT Systems</div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
+                    <div class="document-item pending" data-doc="policy">
+                        <div class="doc-icon pdf">📄</div>
+                        <div class="doc-info">
+                            <div class="doc-name">Policy CPP-2024-00892</div>
+                            <div class="doc-meta">Full policy document</div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
+                    <div class="document-item pending" data-doc="fnol">
+                        <div class="doc-icon pdf">📄</div>
+                        <div class="doc-info">
+                            <div class="doc-name">FNOL Transcript</div>
+                            <div class="doc-meta">Call recording</div>
+                        </div>
+                        <span class="doc-status pending">Pending</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Center Panel -->
+        <section class="center-panel">
+            <div class="processing-header">
+                <div class="phase-indicator">
+                    <span class="phase-badge" id="phaseBadge">Ready</span>
+                    <span class="phase-title" id="phaseTitle">Awaiting Start</span>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="progressPhase">Ready to process claim</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+            </div>
+            <div class="processing-content" id="processingContent">
+                <div class="agent-card" id="initialState">
+                    <div class="agent-body" style="text-align: center; padding: 48px;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">📋</div>
+                        <h3 style="margin-bottom: 8px;">Claim Ready for Processing</h3>
+                        <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto;">
+                            Click "Start Processing" to begin the AI-assisted claim analysis.
+                            Each phase will extract, analyze, and organize information for adjuster review.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Panel - Audit Trail -->
+        <aside class="right-panel">
+            <div class="audit-header">
+                <div class="audit-title">
+                    <span>Audit Trail</span>
+                    <span class="audit-badge" id="auditCount">0 entries</span>
+                </div>
+                <div class="hash-indicator">
+                    <div class="hash-icon">🔒</div>
+                    <span>SHA-256 Hashable</span>
+                </div>
+            </div>
+            <div class="audit-filters">
+                <button class="filter-chip active" data-filter="all">All</button>
+                <button class="filter-chip" data-filter="extract">Extract</button>
+                <button class="filter-chip" data-filter="analyze">Analyze</button>
+                <button class="filter-chip" data-filter="flag">Flag</button>
+                <button class="filter-chip" data-filter="recommend">Recommend</button>
+            </div>
+            <div class="audit-content" id="auditContent">
+                <div style="padding: 24px; text-align: center; color: #64748b;">
+                    Audit entries will appear here as processing begins
+                </div>
+            </div>
+            <div class="audit-footer">
+                <div class="audit-count">
+                    <span id="auditTotal">0</span> total actions logged
+                </div>
+                <div class="audit-export">
+                    <button class="btn-export" onclick="exportAudit('json')">Export JSON</button>
+                    <button class="btn-export" onclick="exportAudit('csv')">Export CSV</button>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <!-- Document Modal -->
+    <div class="modal-overlay" id="docModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title" id="modalTitle">Document Viewer</span>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State Management
+        let state = {
+            currentPhase: null,
+            speed: 'normal',
+            auditLog: [],
+            documents: {},
+            isProcessing: false,
+            stepMode: false,
+            stepCallback: null
+        };
+
+        const speedMultipliers = {
+            normal: 1,
+            fast: 0.3,
+            step: 1
+        };
+
+        // Policy Data
+        const policyData = {
+            number: 'CPP-2024-00892',
+            insured: 'Midwest Precision Manufacturing, LLC',
+            location: '2847 Industrial Parkway, Columbus, OH 43219',
+            period: '03/01/2024 - 03/01/2025',
+            coverages: {
+                building: { limit: 2500000, coinsurance: 90 },
+                bpp: { limit: 1500000, coinsurance: 90 },
+                businessIncome: { limit: 500000, waitingPeriod: 72 },
+                equipmentBreakdown: true
+            },
+            deductible: 10000
+        };
+
+        const claimData = {
+            dateOfLoss: '2024-11-16T02:30:00-05:00',
+            dateReported: '2024-11-18T08:45:00-05:00',
+            cause: 'Burst pipe in sprinkler system',
+            affectedArea: '8000 sq ft - East wing',
+            contacts: {
+                insured: 'Jennifer Martinez, Operations Director',
+                agent: 'Susan Chen, Midwest Commercial Agency',
+                vendor: 'ServiceMaster Columbus'
+            }
+        };
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('speedControl').addEventListener('change', (e) => {
+                state.speed = e.target.value;
+                state.stepMode = e.target.value === 'step';
+            });
+
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    filterAuditLog(chip.dataset.filter);
+                });
+            });
+
+            document.querySelectorAll('.document-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    if (!item.classList.contains('pending')) {
+                        showDocumentModal(item.dataset.doc);
+                    }
+                });
+            });
+        });
+
+        // Utility Functions
+        function delay(ms) {
+            const adjustedMs = ms * speedMultipliers[state.speed];
+            return new Promise(resolve => {
+                if (state.stepMode && state.isProcessing) {
+                    document.getElementById('startBtn').textContent = 'Continue';
+                    document.getElementById('startBtn').disabled = false;
+                    state.stepCallback = resolve;
+                } else {
+                    setTimeout(resolve, adjustedMs);
+                }
+            });
+        }
+
+        function continueStep() {
+            if (state.stepCallback) {
+                document.getElementById('startBtn').disabled = true;
+                const cb = state.stepCallback;
+                state.stepCallback = null;
+                cb();
+            }
+        }
+
+        function formatTimestamp(date = new Date()) {
+            return date.toISOString();
+        }
+
+        function generateAuditId() {
+            return 'AUD-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+        }
+
+        // Audit Trail
+        function addAuditEntry(entry) {
+            const fullEntry = {
+                id: generateAuditId(),
+                timestamp: formatTimestamp(),
+                claimId: 'CLM-2024-1118-00892',
+                ...entry
+            };
+            state.auditLog.push(fullEntry);
+            renderAuditEntry(fullEntry);
+            updateAuditCount();
+        }
+
+        function renderAuditEntry(entry) {
+            const container = document.getElementById('auditContent');
+            if (container.querySelector('div[style]')) {
+                container.innerHTML = '';
+            }
+
+            const entryEl = document.createElement('div');
+            entryEl.className = `audit-entry fade-in`;
+            entryEl.dataset.type = entry.actionType;
+            entryEl.onclick = () => entryEl.classList.toggle('expanded');
+
+            const confidenceClass = entry.confidence >= 0.85 ? 'high' : entry.confidence >= 0.7 ? 'moderate' : 'low';
+            const confidenceLabel = entry.confidence >= 0.85 ? 'HIGH' : entry.confidence >= 0.7 ? 'MOD' : 'LOW';
+
+            entryEl.innerHTML = `
+                <div class="audit-timestamp">${entry.timestamp}</div>
+                <div>
+                    <span class="audit-agent">[${entry.agentId}]</span>
+                    <span class="audit-action">${entry.actionType.toUpperCase()}</span>
+                    ${entry.confidence ? `<span class="audit-confidence ${confidenceClass}">${confidenceLabel} ${Math.round(entry.confidence * 100)}%</span>` : ''}
+                </div>
+                <div class="audit-summary">${entry.summary}</div>
+                <div class="audit-details">
+                    <div class="audit-detail-row">
+                        <span class="audit-detail-label">Input:</span>
+                        <span class="audit-detail-value">${entry.input || 'N/A'}</span>
+                    </div>
+                    <div class="audit-detail-row">
+                        <span class="audit-detail-label">Output:</span>
+                        <span class="audit-detail-value">${entry.output || 'N/A'}</span>
+                    </div>
+                    <div class="audit-detail-row">
+                        <span class="audit-detail-label">Rationale:</span>
+                        <span class="audit-detail-value">${entry.rationale || 'N/A'}</span>
+                    </div>
+                    ${entry.sourceRef ? `
+                    <div class="audit-detail-row">
+                        <span class="audit-detail-label">Source:</span>
+                        <span class="audit-detail-value">${entry.sourceRef}</span>
+                    </div>
+                    ` : ''}
+                </div>
+            `;
+
+            container.insertBefore(entryEl, container.firstChild);
+        }
+
+        function updateAuditCount() {
+            const count = state.auditLog.length;
+            document.getElementById('auditCount').textContent = `${count} entries`;
+            document.getElementById('auditTotal').textContent = count;
+        }
+
+        function filterAuditLog(filter) {
+            document.querySelectorAll('.audit-entry').forEach(entry => {
+                if (filter === 'all' || entry.dataset.type === filter) {
+                    entry.style.display = 'block';
+                } else {
+                    entry.style.display = 'none';
+                }
+            });
+        }
+
+        // Progress Updates
+        function updateProgress(percent, text) {
+            document.getElementById('progressFill').style.width = `${percent}%`;
+            document.getElementById('progressPercent').textContent = `${percent}%`;
+            document.getElementById('progressPhase').textContent = text;
+        }
+
+        function updatePhase(badge, title) {
+            document.getElementById('phaseBadge').textContent = badge;
+            document.getElementById('phaseTitle').textContent = title;
+        }
+
+        function updateClaimStatus(status, className) {
+            const el = document.getElementById('claimStatus');
+            el.className = `claim-status ${className}`;
+            el.innerHTML = `<span class="status-dot"></span>${status}`;
+        }
+
+        function setTimelineActive(phase) {
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                if (item.dataset.phase === phase) {
+                    item.classList.remove('pending');
+                    item.classList.add('active');
+                } else if (item.classList.contains('active')) {
+                    item.classList.remove('active');
+                    item.classList.add('completed');
+                    item.querySelector('.timeline-icon').innerHTML = '✓';
+                }
+            });
+            document.getElementById(`${phase}-time`).textContent = new Date().toLocaleTimeString();
+        }
+
+        function updateDocumentStatus(docId, status) {
+            const item = document.querySelector(`[data-doc="${docId}"]`);
+            if (item) {
+                item.classList.remove('pending');
+                const statusEl = item.querySelector('.doc-status');
+                statusEl.className = `doc-status ${status}`;
+                statusEl.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+            }
+            const received = document.querySelectorAll('.document-item:not(.pending)').length;
+            document.getElementById('docCount').textContent = `${received}/8`;
+        }
+
+        // Processing Content
+        function clearProcessingContent() {
+            document.getElementById('processingContent').innerHTML = '';
+        }
+
+        function addAgentCard(config) {
+            const content = document.getElementById('processingContent');
+            const card = document.createElement('div');
+            card.className = 'agent-card fade-in';
+            card.id = config.id;
+            card.innerHTML = `
+                <div class="agent-header">
+                    <div class="agent-info">
+                        <div class="agent-icon ${config.iconClass}">${config.icon}</div>
+                        <div>
+                            <div class="agent-name">${config.name}</div>
+                            <div class="agent-id">${config.agentId}</div>
+                        </div>
+                    </div>
+                    <div class="agent-status">
+                        <span class="status-indicator active"></span>
+                        <span id="${config.id}-status">Processing</span>
+                    </div>
+                </div>
+                <div class="agent-body" id="${config.id}-body">
+                </div>
+            `;
+            content.appendChild(card);
+            return card;
+        }
+
+        function addProcessingItem(containerId, item) {
+            const container = document.getElementById(containerId);
+            const itemEl = document.createElement('div');
+            itemEl.className = 'processing-item';
+
+            let metaHtml = '';
+            if (item.confidence || item.sourceRef) {
+                metaHtml = `<div class="item-meta">`;
+                if (item.confidence) {
+                    const confClass = item.confidence >= 0.85 ? 'high' : item.confidence >= 0.7 ? 'moderate' : 'low';
+                    metaHtml += `<span class="confidence-badge confidence-${confClass}">${Math.round(item.confidence * 100)}% confidence</span>`;
+                }
+                if (item.sourceRef) {
+                    metaHtml += `<span class="source-ref">${item.sourceRef}</span>`;
+                }
+                metaHtml += `</div>`;
+            }
+
+            itemEl.innerHTML = `
+                <div class="item-icon ${item.type}">${item.icon}</div>
+                <div class="item-content">
+                    <div class="item-title">${item.title}</div>
+                    <div class="item-detail">${item.detail}</div>
+                    ${metaHtml}
+                </div>
+            `;
+            container.appendChild(itemEl);
+
+            requestAnimationFrame(() => {
+                itemEl.classList.add('visible');
+            });
+
+            return itemEl;
+        }
+
+        function addFlagItem(containerId, flag) {
+            const container = document.getElementById(containerId);
+            const flagEl = document.createElement('div');
+            flagEl.className = `flag-item ${flag.attention ? 'attention' : ''} fade-in`;
+            flagEl.innerHTML = `
+                <div class="flag-header">
+                    <span class="flag-icon">${flag.attention ? '⚠️' : '🚩'}</span>
+                    <span class="flag-title">${flag.title}</span>
+                </div>
+                <div class="flag-detail">${flag.detail}</div>
+            `;
+            container.appendChild(flagEl);
+        }
+
+        function setAgentComplete(agentId) {
+            const statusIndicator = document.querySelector(`#${agentId} .status-indicator`);
+            const statusText = document.getElementById(`${agentId}-status`);
+            if (statusIndicator) {
+                statusIndicator.classList.remove('active');
+                statusIndicator.classList.add('complete');
+            }
+            if (statusText) {
+                statusText.textContent = 'Complete';
+            }
+        }
+
+        // Demo Phases
+        async function startDemo() {
+            if (state.stepCallback) {
+                continueStep();
+                return;
+            }
+
+            if (state.isProcessing) return;
+
+            state.isProcessing = true;
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('startBtn').textContent = 'Processing...';
+
+            clearProcessingContent();
+
+            await runFNOLPhase();
+            await runDocumentPhase();
+            await runCoveragePhase();
+            await runDamagePhase();
+            await runReservePhase();
+            await runHandoffPhase();
+
+            state.isProcessing = false;
+            document.getElementById('startBtn').textContent = 'Complete';
+        }
+
+        // Phase 1: FNOL Intake
+        async function runFNOLPhase() {
+            setTimelineActive('fnol');
+            updatePhase('Phase 1', 'FNOL Intake');
+            updateProgress(5, 'Extracting FNOL information...');
+            updateClaimStatus('Investigation', 'status-investigation');
+            updateDocumentStatus('fnol', 'processing');
+
+            const card = addAgentCard({
+                id: 'fnol-agent',
+                icon: '📝',
+                iconClass: 'fnol',
+                name: 'FNOL Intake Agent',
+                agentId: 'AGENT-FNOL-001'
+            });
+
+            await delay(1500);
+
+            // Extract key facts
+            addAuditEntry({
+                agentId: 'AGENT-FNOL-001',
+                agentRole: 'FNOL Intake',
+                actionType: 'extract',
+                summary: 'Extracted loss date from FNOL: 2024-11-16T02:30:00-05:00 (estimated)',
+                input: 'FNOL transcript, alarm monitoring data',
+                output: 'dateOfLoss: 2024-11-16T02:30:00-05:00',
+                confidence: 0.88,
+                rationale: 'Loss date estimated from alarm trigger time per ADT logs, confirmed by insured statement',
+                sourceRef: 'FNOL-TRANS-001:L24, ALM-LOG-001:E47'
+            });
+
+            addProcessingItem('fnol-agent-body', {
+                type: 'extract',
+                icon: '📋',
+                title: 'Extracted: Date of Loss',
+                detail: 'November 16, 2024 ~2:30 AM (estimated per alarm logs)',
+                confidence: 0.88,
+                sourceRef: 'FNOL transcript + Alarm logs'
+            });
+
+            await delay(800);
+
+            addAuditEntry({
+                agentId: 'AGENT-FNOL-001',
+                agentRole: 'FNOL Intake',
+                actionType: 'extract',
+                summary: 'Identified policy number CPP-2024-00892 from insured statement',
+                input: 'FNOL transcript',
+                output: 'policyNumber: CPP-2024-00892',
+                confidence: 0.98,
+                rationale: 'Policy number clearly stated by insured contact Jennifer Martinez',
+                sourceRef: 'FNOL-TRANS-001:L8'
+            });
+
+            addProcessingItem('fnol-agent-body', {
+                type: 'extract',
+                icon: '🔍',
+                title: 'Identified: Policy CPP-2024-00892',
+                detail: 'Midwest Precision Manufacturing, LLC - Commercial Property',
+                confidence: 0.98,
+                sourceRef: 'Policy system match confirmed'
+            });
+
+            await delay(1000);
+            updateProgress(10, 'Classifying loss type...');
+
+            addAuditEntry({
+                agentId: 'AGENT-FNOL-001',
+                agentRole: 'FNOL Intake',
+                actionType: 'analyze',
+                summary: 'Classified loss: Commercial Property > Water Damage > Equipment + Inventory + Structure + BI potential',
+                input: 'FNOL narrative, loss description',
+                output: 'classification: {primary: "Water Damage", components: ["Equipment", "Inventory", "Structure", "BI"]}',
+                confidence: 0.92,
+                rationale: 'Multi-component water damage with CNC equipment involvement suggests equipment, inventory, structural, and potential BI exposure',
+                sourceRef: 'FNOL-TRANS-001:L31-45'
+            });
+
+            addProcessingItem('fnol-agent-body', {
+                type: 'analyze',
+                icon: '🏷️',
+                title: 'Classified: Commercial Property - Water Damage',
+                detail: 'Components: Equipment Loss, Inventory Damage, Structural Damage, Business Interruption potential',
+                confidence: 0.92
+            });
+
+            await delay(1200);
+            updateProgress(12, 'Identifying flags...');
+
+            // Flags
+            addFlagItem('fnol-agent-body', {
+                attention: false,
+                title: 'MITIGATION IN PROGRESS',
+                detail: 'ServiceMaster already on-site. Document vendor selection rationale and authorization.'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-FNOL-001',
+                agentRole: 'FNOL Intake',
+                actionType: 'flag',
+                summary: 'Flagged: Mitigation vendor (ServiceMaster) already engaged prior to claim report',
+                input: 'FNOL statement: "We called ServiceMaster Saturday morning"',
+                output: 'flag: MITIGATION_IN_PROGRESS',
+                confidence: 0.95,
+                rationale: 'Standard practice to document vendor selection when insured engages mitigation prior to carrier notification',
+                sourceRef: 'FNOL-TRANS-001:L52'
+            });
+
+            await delay(800);
+
+            addFlagItem('fnol-agent-body', {
+                attention: true,
+                title: 'DELAYED DISCOVERY',
+                detail: '~36 hours between loss occurrence (Sat 2:30 AM) and discovery (Mon 6:00 AM). Weekend loss - verify monitoring company notification protocols.'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-FNOL-001',
+                agentRole: 'FNOL Intake',
+                actionType: 'flag',
+                summary: 'Flagged: 36-hour gap between loss and discovery - monitoring company notification failure',
+                input: 'Loss time: Sat 2:30 AM, Discovery: Mon 6:00 AM',
+                output: 'flag: DELAYED_DISCOVERY, gap: 51.5 hours',
+                confidence: 0.91,
+                rationale: 'Significant delay increases damage extent; monitoring company (ADT) should have notified insured of water alarm',
+                sourceRef: 'ALM-LOG-001:E47-52, FNOL-TRANS-001:L15-18'
+            });
+
+            await delay(800);
+
+            addFlagItem('fnol-agent-body', {
+                attention: true,
+                title: 'MONITORING FAILURE',
+                detail: 'ADT alarm triggered at 2:34 AM Saturday. No notification sent to insured. Potential subrogation opportunity.'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-FNOL-001',
+                agentRole: 'FNOL Intake',
+                actionType: 'flag',
+                summary: 'Flagged: Potential subrogation against monitoring company (ADT) for notification failure',
+                input: 'Alarm log shows trigger at 02:34:17 with no dispatch',
+                output: 'flag: SUBROGATION_POTENTIAL, target: ADT Security Services',
+                confidence: 0.78,
+                rationale: 'Water alarm triggered but no call-out to insured per logs; may have contribution to extended damage',
+                sourceRef: 'ALM-LOG-001:E47'
+            });
+
+            await delay(1000);
+            updateProgress(15, 'Generating FNOL record...');
+
+            addProcessingItem('fnol-agent-body', {
+                type: 'validate',
+                icon: '✅',
+                title: 'Generated: Structured FNOL Record',
+                detail: 'CLM-2024-1118-00892 created with 12 extracted fields, 3 flags for adjuster review',
+                confidence: 0.94
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-FNOL-001',
+                agentRole: 'FNOL Intake',
+                actionType: 'route',
+                summary: 'FNOL record generated and routed to Document Processing Agent',
+                input: 'Completed FNOL extraction',
+                output: 'claimId: CLM-2024-1118-00892, status: FNOL_COMPLETE',
+                confidence: 0.99,
+                rationale: 'All required FNOL fields populated; claim ready for document gathering phase'
+            });
+
+            setAgentComplete('fnol-agent');
+            updateDocumentStatus('fnol', 'received');
+            await delay(500);
+        }
+
+        // Phase 2: Document Processing
+        async function runDocumentPhase() {
+            setTimelineActive('documents');
+            updatePhase('Phase 2', 'Document Gathering & Processing');
+            updateProgress(20, 'Processing incoming documents...');
+
+            const card = addAgentCard({
+                id: 'doc-agent',
+                icon: '📁',
+                iconClass: 'document',
+                name: 'Document Processing Agent',
+                agentId: 'AGENT-DOC-001'
+            });
+
+            // Photos
+            await delay(1200);
+            updateDocumentStatus('photos', 'processing');
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'extract',
+                summary: 'Processing 15 damage photos from insured (batch IMG-2024-1118-001 through 015)',
+                input: '15 JPEG files, total 47.3MB',
+                output: 'Processing initiated, OCR and damage detection running',
+                confidence: 0.99,
+                rationale: 'Standard photo intake workflow initiated'
+            });
+
+            addProcessingItem('doc-agent-body', {
+                type: 'extract',
+                icon: '📷',
+                title: 'Processing: Damage Photos (15 images)',
+                detail: 'Running damage type detection, area measurement, pre-existing condition scan...',
+                confidence: 0.96
+            });
+
+            await delay(1500);
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'analyze',
+                summary: 'Photo analysis complete: Water damage confirmed, 8-12 inch water lines visible, overhead source pattern',
+                input: '15 damage photos',
+                output: '{waterLines: "8-12 inches", pattern: "single-source overhead", preExisting: "none detected"}',
+                confidence: 0.89,
+                rationale: 'CV model identified consistent water line height across multiple photos; damage pattern radiates from ceiling area',
+                sourceRef: 'IMG-001 through IMG-015'
+            });
+
+            addProcessingItem('doc-agent-body', {
+                type: 'analyze',
+                icon: '🔍',
+                title: 'Photo Analysis Complete',
+                detail: 'Water lines: 8-12 inches on walls. Pattern: Single-source overhead leak. No pre-existing damage indicators detected.',
+                confidence: 0.89
+            });
+
+            updateDocumentStatus('photos', 'received');
+            await delay(800);
+
+            // ServiceMaster Estimate
+            updateDocumentStatus('estimate', 'processing');
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'extract',
+                summary: 'Extracting line items from ServiceMaster preliminary estimate',
+                input: 'ServiceMaster estimate PDF, 8 pages',
+                output: 'Extracted 47 line items totaling $47,500',
+                confidence: 0.94,
+                rationale: 'OCR extraction from standard Xactimate-format estimate',
+                sourceRef: 'EST-SM-2024-1118-001'
+            });
+
+            addProcessingItem('doc-agent-body', {
+                type: 'extract',
+                icon: '📋',
+                title: 'Extracted: ServiceMaster Estimate',
+                detail: '$47,500 mitigation scope - 47 line items extracted for benchmark comparison',
+                confidence: 0.94,
+                sourceRef: 'EST-SM-2024-1118-001'
+            });
+
+            updateDocumentStatus('estimate', 'received');
+            await delay(1000);
+            updateProgress(28, 'Cross-referencing documents...');
+
+            // Inventory
+            updateDocumentStatus('inventory', 'processing');
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'extract',
+                summary: 'Extracted inventory list: 127 items claimed, value stated $125,000',
+                input: 'Insured inventory spreadsheet',
+                output: '{itemCount: 127, statedValue: 125000, categories: ["raw materials", "finished goods", "WIP"]}',
+                confidence: 0.91,
+                rationale: 'Excel file parsed, item descriptions and values extracted',
+                sourceRef: 'INV-LIST-2024-1118-001'
+            });
+
+            addProcessingItem('doc-agent-body', {
+                type: 'extract',
+                icon: '📄',
+                title: 'Extracted: Inventory List',
+                detail: '127 items listed, total claimed value $125,000. Categories: Raw materials, finished goods, WIP.',
+                confidence: 0.91
+            });
+
+            await delay(800);
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'analyze',
+                summary: 'Cross-reference: Inventory list vs. photo evidence shows partial match',
+                input: 'Inventory list, damage photos',
+                output: '{matched: 89, unverified: 38, photoSupported: "$78,000"}',
+                confidence: 0.82,
+                rationale: 'Visual matching of inventory items to photo evidence; 38 items not visible in submitted photos',
+                sourceRef: 'INV-LIST-001 x IMG-001-015'
+            });
+
+            addFlagItem('doc-agent-body', {
+                attention: false,
+                title: 'DOCUMENTATION GAP',
+                detail: 'Inventory claim of $125,000 - photo evidence supports $78,000 identifiable. 38 items not visible in photos. Request additional documentation or on-site verification.'
+            });
+
+            updateDocumentStatus('inventory', 'received');
+            await delay(800);
+
+            // Equipment records
+            updateDocumentStatus('equipment', 'processing');
+
+            addProcessingItem('doc-agent-body', {
+                type: 'extract',
+                icon: '📄',
+                title: 'Extracted: CNC Equipment Records',
+                detail: '3 units: VF-2 Mill ($85,000), VF-3 Mill ($95,000), Lathe QT-200 ($65,000). Purchase dates and service history extracted.',
+                confidence: 0.96,
+                sourceRef: 'EQUIP-REC-001-003'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'extract',
+                summary: 'CNC equipment records extracted: 3 units, total original cost $245,000',
+                input: 'Equipment purchase records, service logs',
+                output: '{units: 3, totalCost: 245000, ages: ["4yr", "2yr", "6yr"]}',
+                confidence: 0.96,
+                rationale: 'Clear purchase documentation with serial numbers matching policy schedule',
+                sourceRef: 'EQUIP-REC-001, 002, 003'
+            });
+
+            updateDocumentStatus('equipment', 'received');
+            updateProgress(35, 'Processing remaining documents...');
+            await delay(800);
+
+            // Prior inspection
+            updateDocumentStatus('inspection', 'processing');
+
+            addProcessingItem('doc-agent-body', {
+                type: 'extract',
+                icon: '📄',
+                title: 'Extracted: Prior Inspection Report',
+                detail: 'Policy inception inspection (Feb 2024). Building condition: Good. Sprinkler system: Passed. No deficiencies noted.',
+                confidence: 0.93,
+                sourceRef: 'INSP-2024-0215-001'
+            });
+
+            updateDocumentStatus('inspection', 'received');
+            await delay(600);
+
+            // Alarm logs
+            updateDocumentStatus('alarm', 'processing');
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'extract',
+                summary: 'Alarm monitoring logs extracted: Water sensor trigger at 02:34:17, no dispatch recorded',
+                input: 'ADT monitoring export',
+                output: '{triggerTime: "02:34:17", alarmType: "WATER", dispatch: false, notification: false}',
+                confidence: 0.98,
+                rationale: 'System logs clearly show alarm event without corresponding notification action',
+                sourceRef: 'ALM-LOG-001'
+            });
+
+            addProcessingItem('doc-agent-body', {
+                type: 'extract',
+                icon: '📊',
+                title: 'Extracted: Alarm Monitoring Logs',
+                detail: 'Water alarm triggered 02:34:17 on 11/16. No outbound notification recorded. System logged but did not dispatch.',
+                confidence: 0.98,
+                sourceRef: 'ADT Export ALM-LOG-001'
+            });
+
+            updateDocumentStatus('alarm', 'received');
+            await delay(800);
+
+            // Policy
+            updateDocumentStatus('policy', 'processing');
+
+            addProcessingItem('doc-agent-body', {
+                type: 'validate',
+                icon: '✅',
+                title: 'Validated: Policy Document Retrieved',
+                detail: 'CPP-2024-00892 confirmed active. Coverage period: 03/01/2024 - 03/01/2025. Loss date within policy period.',
+                confidence: 0.99,
+                sourceRef: 'POL-CPP-2024-00892'
+            });
+
+            updateDocumentStatus('policy', 'received');
+            await delay(500);
+
+            // Gap check
+            addFlagItem('doc-agent-body', {
+                attention: false,
+                title: 'DOCUMENT CHECK: NO POLICE REPORT',
+                detail: 'Police report not submitted. Confirmed: Not required for non-criminal water damage loss.'
+            });
+
+            addFlagItem('doc-agent-body', {
+                attention: true,
+                title: 'PENDING: BUSINESS INTERRUPTION DOCS',
+                detail: 'BI exposure identified but no financials received. Request: 12-month P&L, production schedules, customer order backlog.'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'flag',
+                summary: 'Document gap identified: Business interruption documentation not received',
+                input: 'Document checklist vs. received documents',
+                output: 'missing: ["P&L statement", "production schedule", "order backlog"]',
+                confidence: 0.99,
+                rationale: 'BI exposure flagged at FNOL but supporting financials not yet submitted'
+            });
+
+            updateProgress(40, 'Building document index...');
+            await delay(800);
+
+            addProcessingItem('doc-agent-body', {
+                type: 'validate',
+                icon: '📑',
+                title: 'Document Index Complete',
+                detail: '7 of 8 required documents received and processed. 1 category pending (BI financials). Index built with cross-references.',
+                confidence: 0.95
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-DOC-001',
+                agentRole: 'Document Processing',
+                actionType: 'route',
+                summary: 'Document processing complete. Organized file routed to Coverage Analysis Agent.',
+                input: '7 documents processed, 47 data points extracted',
+                output: 'status: DOC_PROCESSING_COMPLETE, pendingDocs: 1',
+                confidence: 0.97,
+                rationale: 'All available documents processed; remaining BI docs flagged for follow-up'
+            });
+
+            setAgentComplete('doc-agent');
+            await delay(500);
+        }
+
+        // Phase 3: Coverage Analysis
+        async function runCoveragePhase() {
+            setTimelineActive('coverage');
+            updatePhase('Phase 3', 'Coverage Analysis');
+            updateProgress(45, 'Analyzing policy coverage...');
+
+            const card = addAgentCard({
+                id: 'coverage-agent',
+                icon: '📜',
+                iconClass: 'coverage',
+                name: 'Coverage Analysis Agent',
+                agentId: 'AGENT-COV-001'
+            });
+
+            await delay(1200);
+
+            addAuditEntry({
+                agentId: 'AGENT-COV-001',
+                agentRole: 'Coverage Analysis',
+                actionType: 'extract',
+                summary: 'Retrieved policy CPP-2024-00892 coverage structure',
+                input: 'Policy document',
+                output: '{building: 2500000, bpp: 1500000, bi: 500000, deductible: 10000}',
+                confidence: 0.99,
+                rationale: 'Direct extraction from declarations page',
+                sourceRef: 'POL-CPP-2024-00892:DEC-1'
+            });
+
+            addProcessingItem('coverage-agent-body', {
+                type: 'extract',
+                icon: '📋',
+                title: 'Policy Structure Retrieved',
+                detail: 'Building: $2.5M | BPP: $1.5M | BI: $500K | Deductible: $10,000',
+                confidence: 0.99,
+                sourceRef: 'Policy Dec Page'
+            });
+
+            await delay(1000);
+            updateProgress(50, 'Mapping coverage to loss...');
+
+            // Coverage matrix
+            const matrixHtml = `
+                <div class="coverage-matrix">
+                    <div class="coverage-row header">
+                        <div class="coverage-cell">Coverage</div>
+                        <div class="coverage-cell">Status</div>
+                        <div class="coverage-cell">Adjuster Decision</div>
+                    </div>
+                    <div class="coverage-row">
+                        <div class="coverage-cell">Building (Section A) - Structural</div>
+                        <div class="coverage-cell"><span class="coverage-status covered">✓ Applicable</span></div>
+                        <div class="coverage-cell">—</div>
+                    </div>
+                    <div class="coverage-row">
+                        <div class="coverage-cell">BPP (Section B) - Equipment</div>
+                        <div class="coverage-cell"><span class="coverage-status review">⚠ Review Needed</span></div>
+                        <div class="coverage-cell">Equipment Breakdown vs. Standard</div>
+                    </div>
+                    <div class="coverage-row">
+                        <div class="coverage-cell">BPP (Section B) - Inventory</div>
+                        <div class="coverage-cell"><span class="coverage-status covered">✓ Applicable</span></div>
+                        <div class="coverage-cell">—</div>
+                    </div>
+                    <div class="coverage-row">
+                        <div class="coverage-cell">Business Income</div>
+                        <div class="coverage-cell"><span class="coverage-status covered">✓ Applicable</span></div>
+                        <div class="coverage-cell">72-hr waiting period applies</div>
+                    </div>
+                    <div class="coverage-row">
+                        <div class="coverage-cell">Mitigation / Preservation</div>
+                        <div class="coverage-cell"><span class="coverage-status covered">✓ Applicable</span></div>
+                        <div class="coverage-cell">Reasonableness review</div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('coverage-agent-body').innerHTML += matrixHtml;
+
+            addAuditEntry({
+                agentId: 'AGENT-COV-001',
+                agentRole: 'Coverage Analysis',
+                actionType: 'analyze',
+                summary: 'Coverage mapping complete: 5 coverage areas identified, 1 requiring adjuster determination',
+                input: 'Policy terms, loss description',
+                output: '{applicable: 5, reviewNeeded: 1, excluded: 0}',
+                confidence: 0.88,
+                rationale: 'Standard coverage analysis against Commercial Property form; equipment coverage requires cause determination',
+                sourceRef: 'POL-CPP-2024-00892:CP-00-10, CP-00-30'
+            });
+
+            await delay(1500);
+            updateProgress(55, 'Surfacing relevant provisions...');
+
+            addProcessingItem('coverage-agent-body', {
+                type: 'extract',
+                icon: '📖',
+                title: 'Key Provision: Water Damage Coverage',
+                detail: 'Water damage from internal sources: COVERED. Sprinkler leakage: COVERED per CP 00 10 Section A.5.f.',
+                confidence: 0.96,
+                sourceRef: 'CP 00 10 §A.5.f'
+            });
+
+            await delay(800);
+
+            addProcessingItem('coverage-agent-body', {
+                type: 'extract',
+                icon: '📖',
+                title: 'Key Provision: Mitigation Expenses',
+                detail: 'Reasonable repairs to protect property from further damage: COVERED under preservation of property provision.',
+                confidence: 0.94,
+                sourceRef: 'CP 00 10 §A.5.a'
+            });
+
+            await delay(800);
+
+            addProcessingItem('coverage-agent-body', {
+                type: 'extract',
+                icon: '📖',
+                title: 'Key Provision: Business Income Waiting Period',
+                detail: '72-hour waiting period before BI coverage applies. Period begins at time of loss (11/16 02:30).',
+                confidence: 0.97,
+                sourceRef: 'CP 00 30 §A.5'
+            });
+
+            await delay(1000);
+            updateProgress(60, 'Identifying adjuster decision points...');
+
+            // Decision points for adjuster
+            const decisionHtml = `
+                <div class="decision-point">
+                    <div class="decision-header">
+                        <div class="decision-icon">👤</div>
+                        <span class="decision-title">ADJUSTER DECISION REQUIRED</span>
+                    </div>
+                    <div class="decision-content">
+                        <strong>Equipment Breakdown vs. Standard Water Damage:</strong><br>
+                        Equipment Breakdown Endorsement is present on this policy. Adjuster must determine if mechanical failure caused the pipe burst (covered under EB endorsement with different deductible) or if freeze/other cause applies (standard water damage coverage).
+                    </div>
+                    <div class="decision-actions">
+                        <button class="btn btn-action btn-decision" onclick="simulateDecision('eb')">Simulate: Equipment Breakdown</button>
+                        <button class="btn btn-secondary btn-decision" onclick="simulateDecision('standard')">Simulate: Standard Water</button>
+                    </div>
+                </div>
+            `;
+            document.getElementById('coverage-agent-body').innerHTML += decisionHtml;
+
+            addAuditEntry({
+                agentId: 'AGENT-COV-001',
+                agentRole: 'Coverage Analysis',
+                actionType: 'flag',
+                summary: 'Flagged for adjuster: Equipment Breakdown endorsement present - coverage determination required',
+                input: 'Policy endorsements, loss cause',
+                output: 'decision_required: EQUIPMENT_BREAKDOWN_VS_STANDARD',
+                confidence: 0.99,
+                rationale: 'EB endorsement affects coverage form and deductible; cause of pipe failure must be determined by adjuster',
+                sourceRef: 'POL-CPP-2024-00892:END-EB-001'
+            });
+
+            await delay(800);
+
+            addFlagItem('coverage-agent-body', {
+                attention: true,
+                title: 'COINSURANCE VERIFICATION NEEDED',
+                detail: '90% coinsurance clause applies. Adjuster to verify property values meet 90% of actual value to avoid coinsurance penalty. Building limit: $2.5M, BPP limit: $1.5M.'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-COV-001',
+                agentRole: 'Coverage Analysis',
+                actionType: 'flag',
+                summary: 'Flagged: Coinsurance clause (90%) - verification of insured values required',
+                input: 'Policy coinsurance provision',
+                output: 'flag: COINSURANCE_VERIFICATION, requirement: 90%',
+                confidence: 0.99,
+                rationale: 'Standard coinsurance check for commercial property claims over $100K',
+                sourceRef: 'POL-CPP-2024-00892:CP 00 10 §E.4'
+            });
+
+            await delay(800);
+
+            addFlagItem('coverage-agent-body', {
+                attention: false,
+                title: 'VACANCY CHECK',
+                detail: 'Vacancy provision: Coverage reduced if building vacant >60 consecutive days. Per FNOL, facility was operational—verify continued occupancy.'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-COV-001',
+                agentRole: 'Coverage Analysis',
+                actionType: 'route',
+                summary: 'Coverage analysis complete. Routed to Damage Evaluation with applicable coverages identified.',
+                input: 'Policy analysis complete',
+                output: 'status: COVERAGE_ANALYSIS_COMPLETE, decisions_pending: 1',
+                confidence: 0.94,
+                rationale: 'All coverage provisions surfaced; adjuster decision points clearly identified'
+            });
+
+            setAgentComplete('coverage-agent');
+            await delay(500);
+        }
+
+        // Phase 4: Damage Evaluation
+        async function runDamagePhase() {
+            setTimelineActive('damage');
+            updatePhase('Phase 4', 'Damage Evaluation');
+            updateProgress(65, 'Evaluating damage estimates...');
+            updateClaimStatus('Evaluation', 'status-evaluation');
+
+            const card = addAgentCard({
+                id: 'damage-agent',
+                icon: '🔧',
+                iconClass: 'damage',
+                name: 'Damage Evaluation Agent',
+                agentId: 'AGENT-DMG-001'
+            });
+
+            await delay(1200);
+
+            addProcessingItem('damage-agent-body', {
+                type: 'analyze',
+                icon: '📋',
+                title: 'Analyzing: ServiceMaster Mitigation Estimate',
+                detail: 'Comparing 47 line items against Xactimate regional benchmarks (Columbus, OH market)...',
+                confidence: 0.91
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-DMG-001',
+                agentRole: 'Damage Evaluation',
+                actionType: 'analyze',
+                summary: 'ServiceMaster estimate benchmark analysis: $47,500 total, 94% within market range',
+                input: 'ServiceMaster estimate, Xactimate benchmarks',
+                output: '{total: 47500, withinRange: 0.94, flaggedItems: 3}',
+                confidence: 0.91,
+                rationale: 'Line-by-line comparison against current Xactimate pricing for OH-Columbus region',
+                sourceRef: 'EST-SM-2024-1118-001, XACT-OH-COL-2024Q4'
+            });
+
+            await delay(1000);
+
+            addProcessingItem('damage-agent-body', {
+                type: 'validate',
+                icon: '✅',
+                title: 'Validated: Dehumidifier Quantity',
+                detail: '12 dehumidifiers for 8,000 sq ft = 1 per 667 sq ft. Industry standard: 1 per 500-800 sq ft. APPROPRIATE.',
+                confidence: 0.95,
+                sourceRef: 'IICRC S500 Standard'
+            });
+
+            await delay(800);
+
+            addProcessingItem('damage-agent-body', {
+                type: 'validate',
+                icon: '✅',
+                title: 'Validated: Labor Rate',
+                detail: '$65/hr labor rate is within market range for Columbus, OH ($58-72/hr benchmark).',
+                confidence: 0.93,
+                sourceRef: 'Xactimate OH-COL Labor Index'
+            });
+
+            await delay(1000);
+            updateProgress(72, 'Evaluating equipment damage...');
+
+            addProcessingItem('damage-agent-body', {
+                type: 'analyze',
+                icon: '⚙️',
+                title: 'Analyzing: CNC Equipment Damage',
+                detail: 'Cross-referencing equipment list with photo evidence. Water intrusion visible on 3 units.',
+                confidence: 0.87
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-DMG-001',
+                agentRole: 'Damage Evaluation',
+                actionType: 'analyze',
+                summary: 'CNC equipment photo analysis: VF-2 Mill shows water intrusion, control panel exposure',
+                input: 'Equipment photos, spec sheets',
+                output: '{unitId: "VF-2", damage: "water intrusion", components: ["control panel", "way covers"]}',
+                confidence: 0.84,
+                rationale: 'Photo IMG-007 shows water pooling at machine base; control cabinet door was open per IMG-009',
+                sourceRef: 'IMG-007, IMG-009, EQUIP-REC-001'
+            });
+
+            await delay(800);
+
+            addFlagItem('damage-agent-body', {
+                attention: true,
+                title: 'EQUIPMENT INSPECTION RECOMMENDED',
+                detail: 'CNC Mill Model VF-2 shows water intrusion at control panel. Replacement value: $85,000. RECOMMEND: Haas manufacturer inspection before total loss determination. Electronics may be salvageable if dried properly.'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-DMG-001',
+                agentRole: 'Damage Evaluation',
+                actionType: 'recommend',
+                summary: 'Recommending manufacturer inspection for VF-2 Mill before total loss determination',
+                input: 'Equipment damage assessment, replacement cost',
+                output: 'recommendation: MANUFACTURER_INSPECTION, vendor: Haas Automation',
+                confidence: 0.88,
+                rationale: 'CNC equipment with water exposure requires specialist evaluation; premature total loss declaration may be unnecessary if electronics serviceable',
+                sourceRef: 'IMG-007, IMG-009, EQUIP-REC-001'
+            });
+
+            await delay(1000);
+            updateProgress(78, 'Analyzing inventory claim...');
+
+            addProcessingItem('damage-agent-body', {
+                type: 'analyze',
+                icon: '📦',
+                title: 'Analyzing: Inventory Claim',
+                detail: 'Claimed: $125,000 across 127 items. Photo-verifiable: $78,000 (89 items). Documentation gap: $47,000.',
+                confidence: 0.82
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-DMG-001',
+                agentRole: 'Damage Evaluation',
+                actionType: 'analyze',
+                summary: 'Inventory claim analysis: $125K claimed, $78K photo-supported, $47K requires additional verification',
+                input: 'Inventory list, damage photos',
+                output: '{claimed: 125000, verified: 78000, gap: 47000, gapPercent: 0.376}',
+                confidence: 0.82,
+                rationale: '38 claimed items not visible in submitted photos; may be in unphoto areas or require accounting verification',
+                sourceRef: 'INV-LIST-001, IMG-001-015'
+            });
+
+            addFlagItem('damage-agent-body', {
+                attention: false,
+                title: 'INVENTORY VERIFICATION NEEDED',
+                detail: '$47,000 inventory value requires verification against accounting records. Options: Request purchase invoices, request additional photos of affected area, or schedule on-site inspection.'
+            });
+
+            await delay(1000);
+            updateProgress(82, 'Summarizing photo analysis...');
+
+            const photoSummaryHtml = `
+                <div style="background: var(--bg-secondary); padding: 12px; border-radius: 6px; margin-top: 12px;">
+                    <div style="font-weight: 600; margin-bottom: 8px; font-size: 13px;">Photo Evidence Summary</div>
+                    <div class="photo-grid">
+                        <div class="photo-thumb">📷<span class="photo-label">Water lines 8-12"</span></div>
+                        <div class="photo-thumb">📷<span class="photo-label">CNC damage</span></div>
+                        <div class="photo-thumb">📷<span class="photo-label">Ceiling source</span></div>
+                        <div class="photo-thumb">📷<span class="photo-label">Inventory area</span></div>
+                        <div class="photo-thumb">📷<span class="photo-label">Drywall damage</span></div>
+                        <div class="photo-thumb">📷<span class="photo-label">Flooring</span></div>
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+                        Pattern Analysis: Single-source overhead leak, consistent water lines, no pre-existing damage indicators detected
+                    </div>
+                </div>
+            `;
+            document.getElementById('damage-agent-body').innerHTML += photoSummaryHtml;
+
+            addAuditEntry({
+                agentId: 'AGENT-DMG-001',
+                agentRole: 'Damage Evaluation',
+                actionType: 'analyze',
+                summary: 'Photo pattern analysis: Single-source overhead leak confirmed, no pre-existing damage',
+                input: '15 damage photos',
+                output: '{pattern: "overhead single-source", waterLines: "8-12 inches", preExisting: "none"}',
+                confidence: 0.89,
+                rationale: 'Consistent water line height across multiple photos indicates single flood event; no visible prior damage or repairs',
+                sourceRef: 'IMG-001 through IMG-015'
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-DMG-001',
+                agentRole: 'Damage Evaluation',
+                actionType: 'route',
+                summary: 'Damage evaluation complete. Routed to Reserve Analysis Agent.',
+                input: 'All damage assessments complete',
+                output: 'status: DAMAGE_EVAL_COMPLETE, pendingItems: 2',
+                confidence: 0.92,
+                rationale: 'Core damage evaluation complete; equipment inspection and inventory verification flagged for follow-up'
+            });
+
+            setAgentComplete('damage-agent');
+            await delay(500);
+        }
+
+        // Phase 5: Reserve Analysis
+        async function runReservePhase() {
+            setTimelineActive('reserve');
+            updatePhase('Phase 5', 'Reserve Analysis');
+            updateProgress(85, 'Analyzing claim characteristics...');
+
+            const card = addAgentCard({
+                id: 'reserve-agent',
+                icon: '💰',
+                iconClass: 'reserve',
+                name: 'Reserve Analysis Agent',
+                agentId: 'AGENT-RES-001'
+            });
+
+            await delay(1200);
+
+            addAuditEntry({
+                agentId: 'AGENT-RES-001',
+                agentRole: 'Reserve Analysis',
+                actionType: 'analyze',
+                summary: 'Analyzing claim characteristics for reserve modeling',
+                input: 'Claim type, equipment, exposure',
+                output: '{type: "Commercial Property - Water", equipment: "CNC Manufacturing", biExposure: true}',
+                confidence: 0.95,
+                rationale: 'Categorizing claim for historical comparison model',
+                sourceRef: 'CLM-2024-1118-00892'
+            });
+
+            addProcessingItem('reserve-agent-body', {
+                type: 'analyze',
+                icon: '📊',
+                title: 'Claim Characteristics Identified',
+                detail: 'Commercial property, water damage (non-weather), CNC equipment involved, business interruption exposure present',
+                confidence: 0.95
+            });
+
+            await delay(1000);
+
+            addAuditEntry({
+                agentId: 'AGENT-RES-001',
+                agentRole: 'Reserve Analysis',
+                actionType: 'analyze',
+                summary: 'Historical comparison: 47 similar claims identified in past 36 months',
+                input: 'Claim characteristics, claims database',
+                output: '{comparables: 47, avgSettlement: 287000, range: [145000, 520000]}',
+                confidence: 0.84,
+                rationale: 'Matched on: Commercial property, water damage, CNC/manufacturing equipment, Midwest region',
+                sourceRef: 'CLAIMS-DB-HIST'
+            });
+
+            addProcessingItem('reserve-agent-body', {
+                type: 'analyze',
+                icon: '📈',
+                title: 'Historical Comparables Found',
+                detail: '47 similar claims (past 36 months). Average settlement: $287,000. Range: $145,000 - $520,000.',
+                confidence: 0.84,
+                sourceRef: 'Claims History Database'
+            });
+
+            await delay(1200);
+            updateProgress(90, 'Calculating reserve recommendation...');
+
+            const reserveHtml = `
+                <div class="reserve-summary">
+                    <div class="reserve-header">
+                        <div class="reserve-title">Reserve Recommendation</div>
+                        <div class="reserve-warning">⚠️ RECOMMENDATION ONLY - ADJUSTER APPROVAL REQUIRED</div>
+                    </div>
+                    <div class="reserve-row">
+                        <span class="reserve-label">Property Damage (Structure)</span>
+                        <span class="reserve-value">$45,000 - $65,000 <span class="reserve-confidence">(high)</span></span>
+                    </div>
+                    <div class="reserve-row">
+                        <span class="reserve-label">Property Damage (Equipment)</span>
+                        <span class="reserve-value">$85,000 - $125,000 <span class="reserve-confidence">(moderate)</span></span>
+                    </div>
+                    <div class="reserve-row">
+                        <span class="reserve-label">Property Damage (Inventory)</span>
+                        <span class="reserve-value">$78,000 - $125,000 <span class="reserve-confidence">(low)</span></span>
+                    </div>
+                    <div class="reserve-row">
+                        <span class="reserve-label">Business Interruption</span>
+                        <span class="reserve-value">$35,000 - $85,000 <span class="reserve-confidence">(low)</span></span>
+                    </div>
+                    <div class="reserve-row">
+                        <span class="reserve-label">Mitigation</span>
+                        <span class="reserve-value">$50,000 <span class="reserve-confidence">(high)</span></span>
+                    </div>
+                    <div class="reserve-row total">
+                        <span class="reserve-label">Total Recommended Range</span>
+                        <span class="reserve-value">$260,000 - $380,000</span>
+                    </div>
+                </div>
+            `;
+            document.getElementById('reserve-agent-body').innerHTML += reserveHtml;
+
+            addAuditEntry({
+                agentId: 'AGENT-RES-001',
+                agentRole: 'Reserve Analysis',
+                actionType: 'recommend',
+                summary: 'Reserve recommendation generated: $260,000 - $380,000 range',
+                input: 'Damage evaluation, historical comparables',
+                output: '{lowEstimate: 260000, highEstimate: 380000, confidence: "moderate"}',
+                confidence: 0.79,
+                rationale: 'Range reflects uncertainty in equipment repair vs. replace, inventory verification pending, and BI duration unknown',
+                sourceRef: 'DMG-EVAL-001, CLAIMS-DB-HIST'
+            });
+
+            await delay(1000);
+
+            addProcessingItem('reserve-agent-body', {
+                type: 'analyze',
+                icon: '📋',
+                title: 'Confidence Factors',
+                detail: 'Equipment: repair vs. replace uncertain | Inventory: documentation gaps | BI: duration/financials unknown | Coinsurance: verification pending',
+                confidence: 0.79
+            });
+
+            addAuditEntry({
+                agentId: 'AGENT-RES-001',
+                agentRole: 'Reserve Analysis',
+                actionType: 'route',
+                summary: 'Reserve recommendation complete. Routed to Orchestrator for handoff assembly.',
+                input: 'Reserve analysis complete',
+                output: 'status: RESERVE_ANALYSIS_COMPLETE',
+                confidence: 0.95,
+                rationale: 'Reserve recommendation ready for adjuster review as part of claim package'
+            });
+
+            setAgentComplete('reserve-agent');
+            await delay(500);
+        }
+
+        // Phase 6: Adjuster Handoff
+        async function runHandoffPhase() {
+            setTimelineActive('handoff');
+            updatePhase('Phase 6', 'Adjuster Handoff');
+            updateProgress(95, 'Assembling adjuster package...');
+            updateClaimStatus('Adjuster Review', 'status-review');
+
+            const card = addAgentCard({
+                id: 'handoff-agent',
+                icon: '📦',
+                iconClass: 'orchestrator',
+                name: 'Orchestrator Agent',
+                agentId: 'AGENT-ORCH-001'
+            });
+
+            await delay(1000);
+
+            addAuditEntry({
+                agentId: 'AGENT-ORCH-001',
+                agentRole: 'Orchestrator',
+                actionType: 'analyze',
+                summary: 'Assembling adjuster handoff package from all agent outputs',
+                input: 'FNOL, Document, Coverage, Damage, Reserve analyses',
+                output: 'Compiling comprehensive claim package',
+                confidence: 0.99,
+                rationale: 'Standard handoff assembly workflow'
+            });
+
+            addProcessingItem('handoff-agent-body', {
+                type: 'validate',
+                icon: '📋',
+                title: 'Claim Summary Generated',
+                detail: 'One-page executive summary compiled with key findings and action items.',
+                confidence: 0.97
+            });
+
+            await delay(800);
+
+            addProcessingItem('handoff-agent-body', {
+                type: 'validate',
+                icon: '📁',
+                title: 'Document Index Complete',
+                detail: '7 documents indexed with cross-references. 1 pending category flagged.',
+                confidence: 0.98
+            });
+
+            await delay(800);
+
+            addProcessingItem('handoff-agent-body', {
+                type: 'validate',
+                icon: '📊',
+                title: 'Audit Trail Compiled',
+                detail: `${state.auditLog.length} audit entries logged. Full traceability from source to recommendation.`,
+                confidence: 0.99
+            });
+
+            await delay(1000);
+            updateProgress(100, 'Handoff package complete');
+
+            const handoffHtml = `
+                <div class="handoff-package">
+                    <div class="handoff-header">
+                        <span class="handoff-title">📋 Adjuster Handoff Package Ready</span>
+                        <span style="font-size: 12px;">CLM-2024-1118-00892</span>
+                    </div>
+                    <div class="handoff-body">
+                        <div class="handoff-section">
+                            <div class="handoff-section-title">Suggested Next Actions</div>
+                            <ol class="next-actions">
+                                <li>
+                                    <span class="action-number">1</span>
+                                    <span>Confirm coverage applicability: Determine if Equipment Breakdown endorsement or standard water damage coverage applies based on cause of pipe failure</span>
+                                </li>
+                                <li>
+                                    <span class="action-number">2</span>
+                                    <span>Order independent equipment inspection from Haas Automation for CNC Mill VF-2 before total loss determination</span>
+                                </li>
+                                <li>
+                                    <span class="action-number">3</span>
+                                    <span>Request business financials (12-month P&L, production schedules) for BI evaluation</span>
+                                </li>
+                                <li>
+                                    <span class="action-number">4</span>
+                                    <span>Verify coinsurance compliance: Confirm building and BPP values meet 90% threshold</span>
+                                </li>
+                                <li>
+                                    <span class="action-number">5</span>
+                                    <span>Initial contact with insured (Jennifer Martinez) to review claim status and outstanding documentation needs</span>
+                                </li>
+                            </ol>
+                        </div>
+                        <div class="handoff-section">
+                            <div class="handoff-section-title">Items Requiring Adjuster Decision</div>
+                            <ul style="list-style: none; font-size: 12px;">
+                                <li style="padding: 4px 0;">• Equipment Breakdown vs. Standard Water coverage determination</li>
+                                <li style="padding: 4px 0;">• Reserve approval: $260,000 - $380,000 recommended range</li>
+                                <li style="padding: 4px 0;">• Subrogation pursuit decision: ADT monitoring failure</li>
+                            </ul>
+                        </div>
+                        <div class="handoff-section" style="margin-bottom: 0;">
+                            <div class="handoff-section-title">Package Contents</div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px;">
+                                <div>✓ Claim summary (1 page)</div>
+                                <div>✓ Document index</div>
+                                <div>✓ Coverage analysis</div>
+                                <div>✓ Damage evaluation</div>
+                                <div>✓ Reserve recommendation</div>
+                                <div>✓ Full audit trail (${state.auditLog.length} entries)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('handoff-agent-body').innerHTML += handoffHtml;
+
+            addAuditEntry({
+                agentId: 'AGENT-ORCH-001',
+                agentRole: 'Orchestrator',
+                actionType: 'route',
+                summary: 'Adjuster handoff package complete. Claim ready for adjuster review.',
+                input: 'All agent outputs compiled',
+                output: 'status: READY_FOR_ADJUSTER, package: COMPLETE',
+                confidence: 0.99,
+                rationale: 'All automated processing complete; human decision points clearly identified'
+            });
+
+            setAgentComplete('handoff-agent');
+
+            // Final summary
+            document.getElementById('startBtn').textContent = 'Processing Complete';
+            document.getElementById('startBtn').disabled = true;
+        }
+
+        // Decision Simulation
+        function simulateDecision(type) {
+            const decisionPoint = document.querySelector('.decision-point');
+            if (decisionPoint) {
+                decisionPoint.innerHTML = `
+                    <div class="decision-header">
+                        <div class="decision-icon" style="background: var(--accent-green);">✓</div>
+                        <span class="decision-title" style="color: var(--accent-green);">ADJUSTER DECISION RECORDED</span>
+                    </div>
+                    <div class="decision-content">
+                        <strong>Decision:</strong> ${type === 'eb' ? 'Equipment Breakdown coverage applies' : 'Standard Water Damage coverage applies'}<br>
+                        <span style="font-size: 11px; color: var(--text-muted);">Simulated at ${new Date().toLocaleTimeString()}</span>
+                    </div>
+                `;
+
+                addAuditEntry({
+                    agentId: 'ADJUSTER-SIM',
+                    agentRole: 'Adjuster (Simulated)',
+                    actionType: 'decision',
+                    summary: `Coverage determination: ${type === 'eb' ? 'Equipment Breakdown' : 'Standard Water Damage'}`,
+                    input: 'Coverage analysis, loss cause review',
+                    output: `coverageType: ${type === 'eb' ? 'EQUIPMENT_BREAKDOWN' : 'STANDARD_WATER'}`,
+                    confidence: 1.0,
+                    rationale: 'Adjuster determination based on cause of loss investigation (SIMULATED)'
+                });
+            }
+        }
+
+        // Document Modal
+        function showDocumentModal(docId) {
+            const modal = document.getElementById('docModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            const docContent = {
+                photos: `
+                    <h4 style="margin-bottom: 12px;">Damage Photos - 15 Images</h4>
+                    <div class="photo-grid" style="grid-template-columns: repeat(3, 1fr);">
+                        ${Array(15).fill(0).map((_, i) => `
+                            <div class="photo-thumb" style="aspect-ratio: 4/3;">
+                                📷
+                                <span class="photo-label">IMG-${String(i+1).padStart(3, '0')}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <p style="margin-top: 12px; font-size: 12px; color: var(--text-muted);">
+                        Photos received 11/18/2024 from Jennifer Martinez (insured contact)
+                    </p>
+                `,
+                estimate: `
+                    <h4 style="margin-bottom: 12px;">ServiceMaster Preliminary Estimate</h4>
+                    <div style="background: var(--bg-secondary); padding: 16px; border-radius: 6px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                            <span><strong>Vendor:</strong> ServiceMaster Columbus</span>
+                            <span><strong>Date:</strong> 11/17/2024</span>
+                        </div>
+                        <div style="border-top: 1px solid var(--border-color); padding-top: 12px;">
+                            <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+                                <span>Water extraction (8,000 sq ft)</span>
+                                <span>$12,400</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+                                <span>Dehumidification (12 units x 7 days)</span>
+                                <span>$18,200</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+                                <span>Air movers (24 units x 7 days)</span>
+                                <span>$8,400</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+                                <span>Antimicrobial treatment</span>
+                                <span>$4,200</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding: 4px 0;">
+                                <span>Labor & supervision</span>
+                                <span>$4,300</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border-color); font-weight: 600;">
+                                <span>Total Estimate</span>
+                                <span>$47,500</span>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                policy: `
+                    <h4 style="margin-bottom: 12px;">Policy CPP-2024-00892</h4>
+                    <div style="background: var(--bg-secondary); padding: 16px; border-radius: 6px;">
+                        <p><strong>Named Insured:</strong> Midwest Precision Manufacturing, LLC</p>
+                        <p><strong>Location:</strong> 2847 Industrial Parkway, Columbus, OH 43219</p>
+                        <p><strong>Policy Period:</strong> 03/01/2024 - 03/01/2025</p>
+                        <hr style="margin: 12px 0; border: none; border-top: 1px solid var(--border-color);">
+                        <p><strong>Building Coverage:</strong> $2,500,000 (90% coinsurance)</p>
+                        <p><strong>BPP Coverage:</strong> $1,500,000 (90% coinsurance)</p>
+                        <p><strong>Business Income:</strong> $500,000 (ALS, 72-hr wait)</p>
+                        <p><strong>Deductible:</strong> $10,000</p>
+                        <hr style="margin: 12px 0; border: none; border-top: 1px solid var(--border-color);">
+                        <p><strong>Equipment Breakdown Endorsement:</strong> Included</p>
+                    </div>
+                `
+            };
+
+            const titles = {
+                photos: 'Damage Photos',
+                estimate: 'ServiceMaster Estimate',
+                policy: 'Policy Document',
+                inventory: 'Inventory List',
+                equipment: 'Equipment Records',
+                inspection: 'Prior Inspection Report',
+                alarm: 'Alarm Monitoring Logs',
+                fnol: 'FNOL Transcript'
+            };
+
+            title.textContent = titles[docId] || 'Document';
+            body.innerHTML = docContent[docId] || `<p>Document content for ${docId}</p>`;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('docModal').classList.remove('active');
+        }
+
+        // Export Functions
+        function exportAudit(format) {
+            const data = state.auditLog;
+            let content, filename, type;
+
+            if (format === 'json') {
+                content = JSON.stringify(data, null, 2);
+                filename = 'audit-trail.json';
+                type = 'application/json';
+            } else {
+                const headers = ['id', 'timestamp', 'claimId', 'agentId', 'agentRole', 'actionType', 'summary', 'confidence', 'rationale', 'sourceRef'];
+                const csv = [headers.join(',')];
+                data.forEach(entry => {
+                    const row = headers.map(h => `"${(entry[h] || '').toString().replace(/"/g, '""')}"`);
+                    csv.push(row.join(','));
+                });
+                content = csv.join('\n');
+                filename = 'audit-trail.csv';
+                type = 'text/csv';
+            }
+
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Reset Demo
+        function resetDemo() {
+            state = {
+                currentPhase: null,
+                speed: document.getElementById('speedControl').value,
+                auditLog: [],
+                documents: {},
+                isProcessing: false,
+                stepMode: document.getElementById('speedControl').value === 'step',
+                stepCallback: null
+            };
+
+            // Reset UI
+            document.getElementById('startBtn').textContent = 'Start Processing';
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('progressFill').style.width = '0%';
+            document.getElementById('progressPercent').textContent = '0%';
+            document.getElementById('progressPhase').textContent = 'Ready to process claim';
+            document.getElementById('phaseBadge').textContent = 'Ready';
+            document.getElementById('phaseTitle').textContent = 'Awaiting Start';
+            document.getElementById('claimStatus').className = 'claim-status status-fnol';
+            document.getElementById('claimStatus').innerHTML = '<span class="status-dot"></span>FNOL Received';
+
+            // Reset timeline
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.classList.remove('active', 'completed');
+                item.classList.add('pending');
+                item.querySelector('.timeline-icon').innerHTML = item.querySelector('.timeline-icon').textContent.includes('✓')
+                    ? item.dataset.phase === 'fnol' ? '1' : item.dataset.phase === 'documents' ? '2' : item.dataset.phase === 'coverage' ? '3' : item.dataset.phase === 'damage' ? '4' : item.dataset.phase === 'reserve' ? '5' : '6'
+                    : item.querySelector('.timeline-icon').innerHTML;
+            });
+            document.querySelectorAll('[id$="-time"]').forEach(el => el.textContent = 'Pending');
+
+            // Reset documents
+            document.querySelectorAll('.document-item').forEach(item => {
+                item.classList.add('pending');
+                item.querySelector('.doc-status').className = 'doc-status pending';
+                item.querySelector('.doc-status').textContent = 'Pending';
+            });
+            document.getElementById('docCount').textContent = '0/8';
+
+            // Reset processing content
+            document.getElementById('processingContent').innerHTML = `
+                <div class="agent-card" id="initialState">
+                    <div class="agent-body" style="text-align: center; padding: 48px;">
+                        <div style="font-size: 48px; margin-bottom: 16px;">📋</div>
+                        <h3 style="margin-bottom: 8px;">Claim Ready for Processing</h3>
+                        <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto;">
+                            Click "Start Processing" to begin the AI-assisted claim analysis.
+                            Each phase will extract, analyze, and organize information for adjuster review.
+                        </p>
+                    </div>
+                </div>
+            `;
+
+            // Reset audit trail
+            document.getElementById('auditContent').innerHTML = `
+                <div style="padding: 24px; text-align: center; color: #64748b;">
+                    Audit entries will appear here as processing begins
+                </div>
+            `;
+            document.getElementById('auditCount').textContent = '0 entries';
+            document.getElementById('auditTotal').textContent = '0';
+        }
+
+        // Click outside modal to close
+        document.getElementById('docModal').addEventListener('click', (e) => {
+            if (e.target.id === 'docModal') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
