@@ -1179,6 +1179,799 @@
                 grid-template-columns: 250px 1fr 320px;
             }
         }
+
+        /* ===== TAB NAVIGATION ===== */
+        .tab-nav {
+            background: var(--bg-primary);
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 56px;
+            z-index: 99;
+        }
+
+        .tab-nav-inner {
+            display: flex;
+            padding: 0 24px;
+            gap: 0;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.2s, background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            font-family: inherit;
+        }
+
+        .tab-btn:hover {
+            color: var(--brand-blue);
+            background: var(--bg-secondary);
+        }
+
+        .tab-btn.active {
+            color: var(--brand-blue);
+            font-weight: 600;
+            border-bottom-color: var(--brand-blue);
+        }
+
+        .tab-icon {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .tab-btn.active .tab-icon {
+            opacity: 1;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        #tab-demo .main-container {
+            height: calc(100vh - 56px - 49px);
+        }
+
+        /* ===== OVERVIEW TAB ===== */
+        .overview-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 32px 64px;
+        }
+
+        .overview-hero {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .overview-hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .overview-hero .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .overview-section {
+            margin-bottom: 40px;
+        }
+
+        .overview-section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .mandate-card {
+            background: linear-gradient(135deg, var(--brand-blue-light) 0%, #dff3f7 100%);
+            border: 2px solid var(--accent-teal);
+            border-radius: 12px;
+            padding: 28px 32px;
+            margin-bottom: 32px;
+        }
+
+        .mandate-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--brand-blue-dark);
+            margin-bottom: 12px;
+        }
+
+        .mandate-card .mandate-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .mandate-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .mandate-metric {
+            background: white;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mandate-metric .metric-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .mandate-metric .metric-value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--brand-blue);
+            line-height: 1.4;
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .challenge-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--brand-blue);
+        }
+
+        .challenge-card .challenge-number {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--brand-blue-light);
+            color: var(--brand-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .challenge-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .challenge-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .overview-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 16px 0;
+        }
+
+        .stat-box {
+            padding: 16px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--brand-blue);
+        }
+
+        .stat-box .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .flow-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .flow-step .step-num {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--brand-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .flow-arrow {
+            color: var(--text-muted);
+            padding: 0 6px;
+            font-size: 16px;
+        }
+
+        .what-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .what-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .what-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .what-list .check {
+            color: var(--accent-green);
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .what-list .dash {
+            color: var(--text-muted);
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .overview-cta {
+            text-align: center;
+            margin-top: 48px;
+            padding: 32px;
+            background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+            border-radius: 12px;
+            color: white;
+        }
+
+        .overview-cta h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .overview-cta p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .cta-btn {
+            padding: 12px 32px;
+            background: white;
+            color: var(--brand-blue);
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .cta-btn:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        /* ===== ARCHITECTURE TAB ===== */
+        .arch-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 32px 64px;
+        }
+
+        .arch-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .arch-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--brand-blue);
+            margin-bottom: 8px;
+        }
+
+        .arch-header p {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 auto;
+        }
+
+        .orch-card {
+            max-width: 520px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, var(--brand-blue) 0%, var(--brand-blue-dark) 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .orch-card h2 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .orch-card p {
+            font-size: 13px;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+
+        .orch-model-badge {
+            display: inline-block;
+            padding: 2px 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .arch-connections {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin: 0;
+            padding: 16px 0;
+        }
+
+        .arch-line {
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--brand-blue), var(--accent-teal));
+            border-radius: 1px;
+        }
+
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .arch-agent-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px 14px;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .arch-agent-card:hover {
+            border-color: var(--brand-blue);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .arch-agent-card.expanded {
+            border-color: var(--brand-blue);
+            box-shadow: 0 0 0 2px var(--brand-blue-light), var(--shadow-md);
+        }
+
+        .arch-agent-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin: 0 auto 12px;
+        }
+
+        .arch-agent-card h3 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .arch-agent-card .arch-agent-id {
+            font-size: 10px;
+            color: var(--text-muted);
+            font-family: 'SF Mono', Monaco, monospace;
+            margin-bottom: 8px;
+        }
+
+        .arch-agent-card .arch-agent-desc {
+            font-size: 11px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .skill-tags {
+            margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            padding: 2px 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .arch-agent-detail {
+            display: none;
+            background: var(--bg-primary);
+            border: 2px solid var(--brand-blue);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .arch-agent-detail.visible {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .arch-agent-detail h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--brand-blue);
+            margin-bottom: 16px;
+        }
+
+        .detail-section {
+            margin-bottom: 16px;
+        }
+
+        .detail-section h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .detail-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .detail-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .detail-list li strong {
+            color: var(--text-primary);
+        }
+
+        .checkpoint-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .checkpoint-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            padding: 8px 12px;
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #92400e;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .mcp-section {
+            margin-top: 40px;
+        }
+
+        .mcp-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .mcp-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .mcp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .mcp-category {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mcp-category h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .mcp-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .mcp-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            flex-shrink: 0;
+        }
+
+        .hitl-section {
+            margin-top: 40px;
+        }
+
+        .hitl-section h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .hitl-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .hitl-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .hitl-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-orange);
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .hitl-card h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .hitl-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .hitl-escalation {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            padding: 3px 10px;
+            background: #fef3c7;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #92400e;
+        }
+
+        .data-flow {
+            margin-top: 40px;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .data-flow h2 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+        }
+
+        .flow-node {
+            text-align: center;
+            flex: 1;
+        }
+
+        .flow-node-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin: 0 auto 8px;
+            border: 2px solid var(--border-color);
+            background: var(--bg-secondary);
+        }
+
+        .flow-node-icon.active-node {
+            border-color: var(--brand-blue);
+            background: var(--brand-blue-light);
+        }
+
+        .flow-node h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .flow-node p {
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .flow-connector {
+            width: 32px;
+            height: 2px;
+            background: var(--accent-teal);
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .flow-connector::after {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: -3px;
+            width: 0;
+            height: 0;
+            border-left: 6px solid var(--accent-teal);
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+        }
+
+        @media (max-width: 1000px) {
+            .challenge-grid { grid-template-columns: 1fr; }
+            .agent-grid { grid-template-columns: repeat(3, 1fr); }
+            .mcp-grid { grid-template-columns: repeat(2, 1fr); }
+            .hitl-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .what-grid { grid-template-columns: 1fr; }
+            .mandate-metrics { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -1203,6 +1996,212 @@
         </div>
     </header>
 
+    <!-- Tab Navigation -->
+    <nav class="tab-nav" id="tabNav">
+        <div class="tab-nav-inner">
+            <button class="tab-btn active" data-tab="overview" onclick="switchTab('overview')">
+                <span class="tab-icon">&#9670;</span>
+                Overview
+            </button>
+            <button class="tab-btn" data-tab="demo" onclick="switchTab('demo')">
+                <span class="tab-icon">&#9654;</span>
+                Claims Processing Demo
+            </button>
+            <button class="tab-btn" data-tab="architecture" onclick="switchTab('architecture')">
+                <span class="tab-icon">&#9881;</span>
+                Multi-Agent Architecture
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== TAB: OVERVIEW ===== -->
+    <div class="tab-panel active" id="tab-overview">
+        <div class="overview-container">
+
+            <!-- Hero -->
+            <div class="overview-hero">
+                <h1>Transform Claims Operations with Claude</h1>
+                <p class="hero-subtitle">
+                    See how Claude-powered multi-agent technology delivers next-level automation for
+                    claims processing &mdash; from FNOL to adjuster handoff &mdash; with full auditability
+                    and human oversight. Anthropic's foundational commitment to trust, security, and
+                    safety makes Claude an ideal partner for highly regulated insurance operations.
+                </p>
+            </div>
+
+            <!-- Board Mandate -->
+            <div class="mandate-card">
+                <h2>The Board Mandate</h2>
+                <p class="mandate-subtitle">
+                    Grow fast AND get more efficient &mdash; simultaneously. The key metric every P&amp;C carrier
+                    board is tracking: <strong>policies-in-force &divide; employees</strong> must improve.
+                    Scaling headcount linearly with growth is no longer sustainable.
+                </p>
+                <div class="mandate-metrics">
+                    <div class="mandate-metric">
+                        <div class="metric-label">The Mandate</div>
+                        <div class="metric-value">Policies-in-force &divide; employees must improve</div>
+                    </div>
+                    <div class="mandate-metric">
+                        <div class="metric-label">The Mechanism</div>
+                        <div class="metric-value">Higher margins &rarr; lower rates &rarr; more competitive</div>
+                    </div>
+                    <div class="mandate-metric">
+                        <div class="metric-label">The Result</div>
+                        <div class="metric-value">More competitive &rarr; more growth &rarr; virtuous cycle</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Challenges -->
+            <div class="overview-section">
+                <div class="overview-section-title">
+                    <span class="section-icon" style="background:#fee2e2; color:#dc2626;">&#9888;</span>
+                    Challenges P&amp;C Carriers Face in Claims
+                </div>
+                <div class="challenge-grid">
+                    <div class="challenge-card">
+                        <div class="challenge-number">1</div>
+                        <h3>Efficiency at Scale</h3>
+                        <p>
+                            Claims volume grows with policies-in-force, but adjuster capacity cannot scale
+                            linearly. Manual intake, document review, and coverage analysis consume 60-70% of
+                            adjuster time before any real decision-making begins.
+                        </p>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-number">2</div>
+                        <h3>Competitive Pressure</h3>
+                        <p>
+                            Faster claims resolution directly impacts policyholder retention and NPS.
+                            Carriers that reduce cycle time from FNOL to first contact by 50% see measurable
+                            improvements in renewal rates and competitive positioning.
+                        </p>
+                    </div>
+                    <div class="challenge-card">
+                        <div class="challenge-number">3</div>
+                        <h3>Responsible AI Adoption</h3>
+                        <p>
+                            AI in claims must be explainable, auditable, and compliant with DOI regulations.
+                            Every recommendation needs a clear rationale chain. Black-box solutions create
+                            unacceptable risk in a regulated industry.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Claims -->
+            <div class="overview-section">
+                <div class="overview-section-title">
+                    <span class="section-icon" style="background:var(--brand-blue-light); color:var(--brand-blue);">&#128203;</span>
+                    Why Claims Operations Specifically?
+                </div>
+                <div class="overview-card">
+                    <p style="font-size:14px; color:var(--text-secondary); line-height:1.7; margin-bottom:16px;">
+                        Claims is where carriers spend the most &mdash; loss adjustment expenses, vendor
+                        management, compliance documentation, and adjuster workload all compound. A single
+                        commercial property claim like the one in this demo can involve:
+                    </p>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-value">8+</div>
+                            <div class="stat-label">Documents to review</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">47</div>
+                            <div class="stat-label">Estimate line items</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Coverage determinations</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Subrogation indicators</div>
+                        </div>
+                    </div>
+                    <p style="font-size:13px; color:var(--text-muted); margin-top:16px; font-style:italic;">
+                        Traditionally, an adjuster spends 2&ndash;4 hours on initial review before making a single
+                        decision. The multi-agent system in this demo completes the same analysis in minutes,
+                        delivering a complete, organized package with clear decision points.
+                    </p>
+                </div>
+            </div>
+
+            <!-- How It Works -->
+            <div class="overview-section">
+                <div class="overview-section-title">
+                    <span class="section-icon" style="background:#d1fae5; color:#059669;">&#9881;</span>
+                    How It Works
+                </div>
+                <div class="overview-card">
+                    <p style="font-size:14px; color:var(--text-secondary); line-height:1.6; margin-bottom:20px;">
+                        Multiple specialized Claude-powered agents collaborate to handle the complete claims
+                        intake workflow. Each agent is equipped with enterprise-specific skills that leverage
+                        your domain expertise, business rules, and institutional knowledge. A secure orchestration
+                        layer ensures trusted collaboration across all agent interactions.
+                    </p>
+                    <div class="flow-steps">
+                        <div class="flow-step"><span class="step-num">1</span> FNOL Received</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step"><span class="step-num">2</span> Documents Processed</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step"><span class="step-num">3</span> Coverage Analyzed</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step"><span class="step-num">4</span> Damage Evaluated</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step"><span class="step-num">5</span> Reserves Set</div>
+                        <span class="flow-arrow">&rarr;</span>
+                        <div class="flow-step"><span class="step-num">6</span> Adjuster Handoff</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What You're About to See -->
+            <div class="overview-section">
+                <div class="overview-section-title">
+                    <span class="section-icon" style="background:#dbeafe; color:#2563eb;">&#128065;</span>
+                    What You're About to See
+                </div>
+                <div class="overview-card">
+                    <div class="what-grid">
+                        <div>
+                            <h4 style="font-size:14px; font-weight:600; color:var(--accent-green); margin-bottom:10px;">This demo shows:</h4>
+                            <ul class="what-list">
+                                <li><span class="check">&#10003;</span> Real workflow patterns for commercial property claims processing</li>
+                                <li><span class="check">&#10003;</span> 6 specialized agents working in sequence on a water damage claim</li>
+                                <li><span class="check">&#10003;</span> Complete audit trail with confidence scores and source references</li>
+                                <li><span class="check">&#10003;</span> Human-in-the-loop checkpoints for coverage and reserve decisions</li>
+                                <li><span class="check">&#10003;</span> Flag detection for subrogation, monitoring failures, and documentation gaps</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 style="font-size:14px; font-weight:600; color:var(--text-muted); margin-bottom:10px;">For transparency, this demo uses:</h4>
+                            <ul class="what-list">
+                                <li><span class="dash">&mdash;</span> Simulated data (no real policies or claimants)</li>
+                                <li><span class="dash">&mdash;</span> Pre-defined processing sequences (not live Claude calls)</li>
+                                <li><span class="dash">&mdash;</span> Representative metrics (actual results vary by implementation)</li>
+                                <li><span class="dash">&mdash;</span> A single commercial property scenario (multi-LOB available)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="overview-cta">
+                <h3>Ready to See It in Action?</h3>
+                <p>Watch 6 specialized agents process a $300K+ commercial water damage claim in real time.</p>
+                <button class="cta-btn" onclick="switchTab('demo')">
+                    Launch Claims Processing Demo &rarr;
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== TAB: DEMO (wraps existing content) ===== -->
+    <div class="tab-panel" id="tab-demo">
     <main class="main-container">
         <!-- Left Panel -->
         <aside class="left-panel">
@@ -1403,6 +2402,309 @@
             </div>
         </aside>
     </main>
+    </div><!-- end tab-demo -->
+
+    <!-- ===== TAB: ARCHITECTURE ===== -->
+    <div class="tab-panel" id="tab-architecture">
+        <div class="arch-container">
+
+            <!-- Header -->
+            <div class="arch-header">
+                <h1>Multi-Agent Architecture</h1>
+                <p>How specialized Claude-powered agents collaborate to process claims workflows with full auditability and human oversight</p>
+            </div>
+
+            <!-- Orchestrator -->
+            <div class="orch-card">
+                <div style="font-size:28px; margin-bottom:8px;">&#127919;</div>
+                <h2>Orchestrator Agent</h2>
+                <p>Coordinates workflow execution, routes claims through processing phases, manages state, and assembles the final adjuster handoff package</p>
+                <span class="orch-model-badge">Claude Sonnet &bull; AGENT-ORCH-001</span>
+            </div>
+
+            <!-- Connection Lines -->
+            <div class="arch-connections">
+                <div class="arch-line"></div>
+                <div class="arch-line"></div>
+                <div class="arch-line"></div>
+                <div class="arch-line"></div>
+                <div class="arch-line"></div>
+            </div>
+
+            <!-- Agent Grid -->
+            <div class="agent-grid" id="agentGrid">
+                <div class="arch-agent-card" onclick="toggleAgentDetail('fnol-detail', this)">
+                    <div class="arch-agent-icon" style="background:#dbeafe; color:#2563eb;">&#128221;</div>
+                    <h3>FNOL Intake Agent</h3>
+                    <div class="arch-agent-id">AGENT-FNOL-001</div>
+                    <div class="arch-agent-desc">Extracts key facts from first notice of loss, classifies claim type, identifies initial flags</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Fact Extraction</span>
+                        <span class="skill-tag">Classification</span>
+                        <span class="skill-tag">Flag Detection</span>
+                    </div>
+                </div>
+                <div class="arch-agent-card" onclick="toggleAgentDetail('doc-detail', this)">
+                    <div class="arch-agent-icon" style="background:#fce7f3; color:#db2777;">&#128193;</div>
+                    <h3>Document Processing Agent</h3>
+                    <div class="arch-agent-id">AGENT-DOC-001</div>
+                    <div class="arch-agent-desc">Processes photos, estimates, records, and policy documents with OCR and cross-reference validation</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">OCR/Extraction</span>
+                        <span class="skill-tag">Photo Analysis</span>
+                        <span class="skill-tag">Cross-Reference</span>
+                    </div>
+                </div>
+                <div class="arch-agent-card" onclick="toggleAgentDetail('cov-detail', this)">
+                    <div class="arch-agent-icon" style="background:#d1fae5; color:#059669;">&#128220;</div>
+                    <h3>Coverage Analysis Agent</h3>
+                    <div class="arch-agent-id">AGENT-COV-001</div>
+                    <div class="arch-agent-desc">Maps loss to policy provisions, identifies applicable coverages, surfaces adjuster decision points</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Policy Parsing</span>
+                        <span class="skill-tag">Coverage Mapping</span>
+                        <span class="skill-tag">Provision Surfacing</span>
+                    </div>
+                </div>
+                <div class="arch-agent-card" onclick="toggleAgentDetail('dmg-detail', this)">
+                    <div class="arch-agent-icon" style="background:#fef3c7; color:#d97706;">&#128295;</div>
+                    <h3>Damage Evaluation Agent</h3>
+                    <div class="arch-agent-id">AGENT-DMG-001</div>
+                    <div class="arch-agent-desc">Benchmarks estimates against market data, validates quantities, evaluates equipment and inventory damage</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Benchmarking</span>
+                        <span class="skill-tag">Equipment Analysis</span>
+                        <span class="skill-tag">Validation</span>
+                    </div>
+                </div>
+                <div class="arch-agent-card" onclick="toggleAgentDetail('res-detail', this)">
+                    <div class="arch-agent-icon" style="background:#e0e7ff; color:#4f46e5;">&#128176;</div>
+                    <h3>Reserve Analysis Agent</h3>
+                    <div class="arch-agent-id">AGENT-RES-001</div>
+                    <div class="arch-agent-desc">Analyzes historical comparables, models reserve ranges, generates confidence-scored recommendations</div>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Historical Matching</span>
+                        <span class="skill-tag">Range Modeling</span>
+                        <span class="skill-tag">Confidence Scoring</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Detail Panels -->
+            <div class="arch-agent-detail" id="fnol-detail">
+                <h3>&#128221; FNOL Intake Agent &mdash; Detail</h3>
+                <div class="detail-section">
+                    <h4>Skills &amp; Capabilities</h4>
+                    <ul class="detail-list">
+                        <li>&bull; <strong>Fact Extraction:</strong> Parses FNOL transcripts, alarm logs, and initial reports to extract date of loss, policy number, loss description, and contact information</li>
+                        <li>&bull; <strong>Loss Classification:</strong> Categorizes claim by line, peril, and component exposure (e.g., "Commercial Property &gt; Water Damage &gt; Equipment + Inventory + BI")</li>
+                        <li>&bull; <strong>Flag Detection:</strong> Identifies mitigation-in-progress, delayed discovery, monitoring failures, and potential subrogation opportunities</li>
+                        <li>&bull; <strong>Record Generation:</strong> Creates structured FNOL record with all extracted fields and flags for downstream agents</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h4>Human Checkpoints</h4>
+                    <ul class="checkpoint-list">
+                        <li>&#9888; <strong>Suspected fraud indicators</strong> &mdash; Route to SIU for preliminary review before proceeding</li>
+                        <li>&#9888; <strong>Catastrophe event match</strong> &mdash; Flag for CAT team assignment and adjusted workflows</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="arch-agent-detail" id="doc-detail">
+                <h3>&#128193; Document Processing Agent &mdash; Detail</h3>
+                <div class="detail-section">
+                    <h4>Skills &amp; Capabilities</h4>
+                    <ul class="detail-list">
+                        <li>&bull; <strong>Photo Analysis (CV):</strong> Detects damage type, measures water lines, identifies source patterns, scans for pre-existing conditions</li>
+                        <li>&bull; <strong>OCR Extraction:</strong> Processes estimates, inventory lists, equipment records, and policy documents; extracts structured data from Xactimate-format estimates</li>
+                        <li>&bull; <strong>Cross-Reference Validation:</strong> Matches inventory claims against photo evidence, flags documentation gaps</li>
+                        <li>&bull; <strong>Document Gap Analysis:</strong> Identifies missing documents and generates requests for adjuster follow-up</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h4>Human Checkpoints</h4>
+                    <ul class="checkpoint-list">
+                        <li>&#9888; <strong>Extraction confidence below 85%</strong> &mdash; Manual verification required in data entry queue</li>
+                        <li>&#9888; <strong>Photo quality insufficient</strong> &mdash; Request additional photos from insured or agent</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="arch-agent-detail" id="cov-detail">
+                <h3>&#128220; Coverage Analysis Agent &mdash; Detail</h3>
+                <div class="detail-section">
+                    <h4>Skills &amp; Capabilities</h4>
+                    <ul class="detail-list">
+                        <li>&bull; <strong>Policy Parsing:</strong> Extracts coverage limits, deductibles, coinsurance percentages, and endorsement details from policy documents</li>
+                        <li>&bull; <strong>Coverage Mapping:</strong> Maps each damage component to applicable policy provisions (Building, BPP, BI, Mitigation) and generates applicability matrix</li>
+                        <li>&bull; <strong>Provision Surfacing:</strong> Identifies and presents relevant policy provisions with section references (e.g., "CP 00 10 &sect;A.5.f")</li>
+                        <li>&bull; <strong>Decision Point Identification:</strong> Flags areas requiring adjuster judgment such as Equipment Breakdown vs. Standard Water coverage</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h4>Human Checkpoints</h4>
+                    <ul class="checkpoint-list">
+                        <li>&#9888; <strong>Coverage ambiguity detected</strong> &mdash; Adjuster must make coverage determination (cannot be automated)</li>
+                        <li>&#9888; <strong>Coinsurance verification needed</strong> &mdash; Adjuster must confirm property values meet contractual thresholds</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="arch-agent-detail" id="dmg-detail">
+                <h3>&#128295; Damage Evaluation Agent &mdash; Detail</h3>
+                <div class="detail-section">
+                    <h4>Skills &amp; Capabilities</h4>
+                    <ul class="detail-list">
+                        <li>&bull; <strong>Estimate Benchmarking:</strong> Compares vendor line items against Xactimate regional pricing databases and flags items outside market range</li>
+                        <li>&bull; <strong>Quantity Validation:</strong> Verifies equipment quantities against IICRC S500 standards (e.g., dehumidifier density per sq ft)</li>
+                        <li>&bull; <strong>Equipment Damage Assessment:</strong> Cross-references equipment specs with photo evidence to determine repair vs. replace recommendations</li>
+                        <li>&bull; <strong>Pattern Analysis:</strong> Analyzes damage patterns across photos to confirm single-event causation and rule out pre-existing conditions</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h4>Human Checkpoints</h4>
+                    <ul class="checkpoint-list">
+                        <li>&#9888; <strong>Equipment total loss threshold</strong> &mdash; Manufacturer inspection recommended before total loss declaration</li>
+                        <li>&#9888; <strong>Inventory gap exceeds 30%</strong> &mdash; On-site verification or additional documentation required</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="arch-agent-detail" id="res-detail">
+                <h3>&#128176; Reserve Analysis Agent &mdash; Detail</h3>
+                <div class="detail-section">
+                    <h4>Skills &amp; Capabilities</h4>
+                    <ul class="detail-list">
+                        <li>&bull; <strong>Claim Characterization:</strong> Categorizes claim attributes for historical comparison (LOB, peril, equipment type, region, complexity)</li>
+                        <li>&bull; <strong>Historical Matching:</strong> Identifies comparable claims from history database (e.g., "47 similar claims in past 36 months, avg settlement $287K")</li>
+                        <li>&bull; <strong>Range Modeling:</strong> Generates component-level reserve ranges with individual confidence scores (structure, equipment, inventory, BI, mitigation)</li>
+                        <li>&bull; <strong>Uncertainty Quantification:</strong> Labels confidence factors clearly (equipment repair/replace unknown, BI duration unknown, documentation gaps)</li>
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h4>Human Checkpoints</h4>
+                    <ul class="checkpoint-list">
+                        <li>&#9888; <strong>All reserve recommendations</strong> &mdash; Reserves are NEVER auto-set. Always require adjuster approval.</li>
+                        <li>&#9888; <strong>Reserve exceeds authority level</strong> &mdash; Escalate to claims manager for approval</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MCP Integration Layer -->
+            <div class="mcp-section">
+                <h2>&#128268; MCP Integration Layer</h2>
+                <p class="mcp-subtitle">Standardized tool integrations connecting agents to claims systems via Model Context Protocol</p>
+                <div class="mcp-grid">
+                    <div class="mcp-category">
+                        <h4>Claims Administration</h4>
+                        <div class="mcp-item"><span class="mcp-dot"></span> Guidewire ClaimCenter</div>
+                        <div class="mcp-item"><span class="mcp-dot"></span> Duck Creek Claims</div>
+                    </div>
+                    <div class="mcp-category">
+                        <h4>Estimation &amp; Pricing</h4>
+                        <div class="mcp-item"><span class="mcp-dot"></span> Xactimate (Verisk)</div>
+                        <div class="mcp-item"><span class="mcp-dot"></span> Regional Labor Index</div>
+                    </div>
+                    <div class="mcp-category">
+                        <h4>Document Store</h4>
+                        <div class="mcp-item"><span class="mcp-dot"></span> SharePoint / S3</div>
+                        <div class="mcp-item"><span class="mcp-dot"></span> OCR Pipeline</div>
+                    </div>
+                    <div class="mcp-category">
+                        <h4>Third-Party Data</h4>
+                        <div class="mcp-item"><span class="mcp-dot"></span> LexisNexis (CLUE Reports)</div>
+                        <div class="mcp-item"><span class="mcp-dot"></span> CoreLogic (Property Data)</div>
+                        <div class="mcp-item"><span class="mcp-dot"></span> Verisk (ISO)</div>
+                    </div>
+                    <div class="mcp-category">
+                        <h4>Monitoring &amp; IoT</h4>
+                        <div class="mcp-item"><span class="mcp-dot"></span> ADT / Alarm Systems</div>
+                        <div class="mcp-item"><span class="mcp-dot"></span> IoT Sensor Feeds</div>
+                    </div>
+                    <div class="mcp-category">
+                        <h4>Compliance &amp; Audit</h4>
+                        <div class="mcp-item"><span class="mcp-dot"></span> Audit Log System</div>
+                        <div class="mcp-item"><span class="mcp-dot"></span> DOI Filing (SERFF)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Human-in-the-Loop -->
+            <div class="hitl-section">
+                <h2>&#128101; Human-in-the-Loop Governance</h2>
+                <p class="hitl-subtitle">AI augments the adjuster &mdash; it never replaces judgment. Every critical decision requires human approval.</p>
+                <div class="hitl-grid">
+                    <div class="hitl-card">
+                        <h4>Coverage Determinations</h4>
+                        <p>When policy provisions are ambiguous or endorsements affect coverage applicability, the system surfaces the decision with full context but requires the adjuster to make the call.</p>
+                        <span class="hitl-escalation">&rarr; Adjuster Decision Queue</span>
+                    </div>
+                    <div class="hitl-card">
+                        <h4>Reserve Approval</h4>
+                        <p>Reserves are NEVER auto-set. The system provides a confidence-scored range with supporting rationale. Adjusters review and approve or modify before reserves are posted.</p>
+                        <span class="hitl-escalation">&rarr; Claims Manager (if above authority)</span>
+                    </div>
+                    <div class="hitl-card">
+                        <h4>Fraud / SIU Referral</h4>
+                        <p>If indicators suggest potential fraud or misrepresentation, processing pauses and routes to the Special Investigations Unit for review before further action.</p>
+                        <span class="hitl-escalation">&rarr; SIU Review Queue</span>
+                    </div>
+                    <div class="hitl-card">
+                        <h4>Total Loss Decisions</h4>
+                        <p>Equipment or property total loss determinations require independent inspection and adjuster sign-off. The system flags but does not declare total losses.</p>
+                        <span class="hitl-escalation">&rarr; Specialist Inspection</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Flow -->
+            <div class="data-flow">
+                <h2>&#128260; End-to-End Data Flow</h2>
+                <div class="flow-diagram">
+                    <div class="flow-node">
+                        <div class="flow-node-icon active-node">&#128229;</div>
+                        <h4>FNOL Intake</h4>
+                        <p>Transcript, alarm logs</p>
+                    </div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-node">
+                        <div class="flow-node-icon active-node">&#128196;</div>
+                        <h4>Documents</h4>
+                        <p>Photos, estimates, records</p>
+                    </div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-node">
+                        <div class="flow-node-icon active-node">&#128220;</div>
+                        <h4>Coverage</h4>
+                        <p>Policy mapping</p>
+                    </div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-node">
+                        <div class="flow-node-icon active-node">&#128295;</div>
+                        <h4>Damage</h4>
+                        <p>Benchmarking, validation</p>
+                    </div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-node">
+                        <div class="flow-node-icon active-node">&#128176;</div>
+                        <h4>Reserves</h4>
+                        <p>Modeling, confidence</p>
+                    </div>
+                    <div class="flow-connector"></div>
+                    <div class="flow-node">
+                        <div class="flow-node-icon" style="border-color:var(--accent-green); background:#d1fae5;">&#128100;</div>
+                        <h4>Adjuster</h4>
+                        <p>Decision + approval</p>
+                    </div>
+                </div>
+                <div style="text-align:center; margin-top:16px; font-size:12px; color:var(--text-muted);">
+                    Every step generates an immutable audit entry with confidence score, source references, and decision rationale
+                </div>
+            </div>
+
+        </div>
+    </div><!-- end tab-architecture -->
 
     <!-- Document Modal -->
     <div class="modal-overlay" id="docModal">
@@ -1417,6 +2719,53 @@
     </div>
 
     <script>
+        // ===== TAB NAVIGATION =====
+        let activeTab = 'overview';
+
+        function switchTab(tabId) {
+            activeTab = tabId;
+
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabId);
+            });
+
+            // Update tab panels
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.toggle('active', panel.id === 'tab-' + tabId);
+            });
+
+            // Show/hide header controls (only on demo tab)
+            const headerControls = document.querySelector('.header-controls');
+            headerControls.style.display = tabId === 'demo' ? 'flex' : 'none';
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Architecture: toggle agent detail panels
+        function toggleAgentDetail(detailId, cardEl) {
+            const detail = document.getElementById(detailId);
+            const allDetails = document.querySelectorAll('.arch-agent-detail');
+            const allCards = document.querySelectorAll('.arch-agent-card');
+
+            if (detail.classList.contains('visible')) {
+                detail.classList.remove('visible');
+                cardEl.classList.remove('expanded');
+                return;
+            }
+
+            allDetails.forEach(d => d.classList.remove('visible'));
+            allCards.forEach(c => c.classList.remove('expanded'));
+
+            detail.classList.add('visible');
+            cardEl.classList.add('expanded');
+
+            setTimeout(() => {
+                detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 100);
+        }
+
         // State Management
         let state = {
             currentPhase: null,
@@ -1463,6 +2812,9 @@
 
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
+            // Hide header controls on load (Overview is default tab)
+            document.querySelector('.header-controls').style.display = 'none';
+
             document.getElementById('speedControl').addEventListener('change', (e) => {
                 state.speed = e.target.value;
                 state.stepMode = e.target.value === 'step';
